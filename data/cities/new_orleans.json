@@ -642,5 +642,12 @@
     "fha221d4": "hud_mf",
     "s202": "hud_mf",
     "fhlb_ahp": "fhlb"
+  },
+  "oz_note": "In New Orleans, an Opportunity Zone location also qualifies for the Restoration Tax Abatement.",
+  "state_historic_credit": {
+    "id": "la_historic_credit",
+    "name": "Louisiana historic credit",
+    "rate": 0.25,
+    "rate_text": "25%"
   }
 }

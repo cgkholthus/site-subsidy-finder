@@ -1,4 +1,4 @@
-"""End-to-end screening test: one address per city, through the running local server.
+"""End-to-end screening test: one address per city (six cities), through the running local server.
 
 For each address it checks the mapped districts, then changes one project answer and checks that
 the program's status changes for the expected reason. Start the server first (python3 app/server.py).
@@ -49,6 +49,46 @@ CASES = [
         # MULTE is tied to Inclusionary Housing, which covers buildings of 20 or more units.
         "before": ({"tenure": "rental", "units": 19}, "ineligible", "20+ units"),
         "after": ({"tenure": "rental", "units": 20}, "eligible", None),
+    },
+    {
+        "address": "528 Main St, Park City, UT 84060",
+        "districts": {"historic": ["Park City Historic District"], "zoning": ["Historic Commercial Business"]},
+        "tract": "49043964402",
+        "program": "pc_ampd",
+        "change": "units",
+        # An Affordable Master Planned Development needs at least 10 residential unit equivalents.
+        "before": ({"units": 9, "ami": 60}, "ineligible", "at least 10"),
+        "after": ({"units": 10, "ami": 60}, "eligible", None),
+    },
+    {
+        "address": "3795 Fairmount Ave, San Diego, CA 92105",
+        "districts": {"housing_solutions": ["Tier 3"], "neighborhood": ["CITY HEIGHTS"]},
+        "tract": "06073002601",
+        "program": "sd_inclusionary",
+        "change": "units",
+        # The inclusionary requirement starts at 10 units outside the Coastal Overlay Zone.
+        "before": ({"construction": "new", "units": 9}, "not_applicable", "10 or more units"),
+        "after": ({"construction": "new", "units": 10}, "applies", None),
+    },
+    {
+        "address": "206 1st Ave S, Seattle, WA 98104",
+        "districts": {"historic": ["Pioneer Square"], "mha": ["High Areas"], "neighborhood": ["Pioneer Square"]},
+        "tract": "53033009200",
+        "program": "sea_mfte",
+        "change": "units",
+        # State law limits MFTE to multifamily buildings of 4 or more units.
+        "before": ({"construction": "new", "units": 3}, "ineligible", "4 or more units"),
+        "after": ({"construction": "new", "units": 4}, "eligible", None),
+    },
+    {
+        "address": "100 E 4th St, York, NE 68467",
+        "districts": {},
+        "tract": "31185969800",
+        "program": "ne_rwhf",
+        "change": "ami",
+        # The Rural Workforce Housing Fund can't be used with funding that restricts incomes below 100% AMI.
+        "before": ({"ami": 80}, "ineligible", "100% AMI"),
+        "after": ({"ami": 120}, "eligible", None),
     },
 ]
 

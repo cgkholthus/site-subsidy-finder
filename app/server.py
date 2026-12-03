@@ -85,7 +85,7 @@ def _lookup(address, project_details=None):
     nmtc = programs.NMTC_TRACTS.get(site["site"].get("tract_geoid") or "")
     return {
         **{k: v for k, v in site.items() if k != "city"},
-        "city": {k: city.get(k) for k in ("id", "name", "last_reviewed", "local_context", "market")},
+        "city": {k: city.get(k) for k in ("id", "name", "last_reviewed", "local_context", "market", "state_historic_credit")},
         "programs": programs.match(site, details),
         "project": details,
         "tract_stats": {"poverty_rate": nmtc["poverty_rate"]} if nmtc else None,
@@ -143,7 +143,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/api/markets":
             # Recommended market numbers per city, for the capital stack page's "start from scratch" mode.
             return self._send_json(200, {"markets": [
-                {"id": c["id"], "name": c["name"], "market": c.get("market") or {}} for c in cities.CITIES_BY_ID.values()
+                {"id": c["id"], "name": c["name"], "market": c.get("market") or {},
+                 "state_historic_credit": c.get("state_historic_credit")} for c in cities.CITIES_BY_ID.values()
             ]})
 
         if url.path == "/api/status":

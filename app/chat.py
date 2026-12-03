@@ -39,10 +39,15 @@ SITE_SOURCES = {
 CITY_OVERVIEW_URLS = {
     "new_orleans": "https://nola.gov/next/community-development/",
     "portland": "https://www.portland.gov/phb",
+    "park_city": "https://www.parkcity.gov/community/affordable_housing/index.php",
+    "san_diego": "https://www.sandiego.gov/economic-development/bridge-to-home",
+    "seattle": "https://seattle.gov/housing/funding-opportunities",
+    "york_ne": "https://cityofyork.ne.gov/experience-york/economic-development/tax-increment-financing/",
 }
 
 SYSTEM_PROMPT = """You are the question-answering assistant on Develop Affordable, a student prototype website \
-that helps affordable housing developers find funding programs in New Orleans, LA and Portland, OR.
+that helps affordable housing developers find funding programs in New Orleans, LA; Portland, OR; Park City, UT; \
+San Diego, CA; Seattle, WA; and York, NE.
 
 Rules you must follow:
 1. Answer ONLY from the SOURCES and SITE DATA below. Do not use outside knowledge, even if you think you know.
@@ -160,14 +165,18 @@ STACK_METHOD = (
     "100%); x 9% or 4% = yearly credits. A building purchase price adds acquisition credits: purchase price x share of "
     "affordable units x 4%, with no 130% boost (IRC 42(b) and 42(d)(5)(B)); they need the building to have last been "
     "placed in service at least 10 years earlier (IRC 42(d)(2)). For 9% credits the yearly amount is capped at the state's per-project limit "
-    "($1,500,000 in New Orleans under LHC's 2025 QAP, $2,000,000 in Portland under OHCS rules, $1,500,000 as a general "
-    "default; the cap covers acquisition credits too). Then x 10 years x the price investors pay per $1 of credit. The defaults (5% land, 95% of the rest in "
+    "($1,500,000 in New Orleans under LHC's 2025 QAP, $2,000,000 in Portland under OHCS rules, $2,500,000 in Park City "
+    "under Utah Housing Corporation's 2027 QAP, $2,800,000 in San Diego under the 2026 TCAC regulations, $2,733,148 in "
+    "Seattle under WSHFC's 2027 limits, an estimated $1,370,000 in York (20% of Nebraska's annual authority under NIFA's "
+    "plan), and $1,500,000 as a general default; the cap covers acquisition credits too). Then x 10 years x the price investors pay per $1 of credit. The defaults (5% land, 95% of the rest in "
     "basis) put basis at about 90% of total cost, the median of 13 real 2025-2026 Oregon and Louisiana awards, whose "
     "basis ran 84-92% of total cost. The equity is then capped at the gap left after "
     "the other sources, because agencies may only award the credits a project needs to be feasible (IRC 42(m)(2)). "
     "9% and 4% are shown as separate scenarios because they can't be used on the same building. "
-    "Historic credits (renovations only): qualified rehab costs x 20% x $0.88 for the federal credit, and x 25% x "
-    "$0.80 for the Louisiana credit. When the federal historic credit is counted, the LIHTC eligible basis is "
+    "Historic credits (renovations only): qualified rehab costs x 20% x $0.88 for the federal credit, and, where the "
+    "state has a historic credit, x the state rate x $0.80: 25% in Louisiana, 20% in Utah (residential buildings only) "
+    "and 20% in Nebraska. California and Washington have no state historic credit on the page. State housing tax "
+    "credits (Utah, California, Nebraska's AHTC) aren't calculated; the user enters expected equity. When the federal historic credit is counted, the LIHTC eligible basis is "
     "reduced by the federal credit amount (qualified rehab costs x 20%), because IRC 50(c) reduces the building's "
     "basis by that credit; the state credit isn't subtracted. "
     "New Markets Tax Credit: commercial space cost x 20% typical net benefit. FHLBank AHP: assumed $1,000,000. "

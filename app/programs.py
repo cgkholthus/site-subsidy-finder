@@ -15,7 +15,8 @@ import project as proj
 FEDERAL_LAST_REVIEWED = "2026-11-11"  # bump when the federal program entries below are re-checked
 STATUS_ORDER = {"eligible": 0, "applies": 1, "check": 2, "ineligible": 3, "not_applicable": 4}
 
-# CDFI Fund NMTC Low-Income Community eligibility (2016-2020 ACS), Louisiana and Oregon tracts only.
+# CDFI Fund NMTC Low-Income Community eligibility (2016-2020 ACS) for the states of the supported cities
+# (Louisiana, Oregon, Utah, California, Washington and Nebraska).
 # Source: cdfifund.gov "NMTC_LIC_Eligibility_Dataset_9_3_2026.xlsx".
 NMTC_TRACTS = json.loads((Path(__file__).resolve().parent.parent / "data" / "nmtc_tracts.json").read_text())
 
@@ -70,6 +71,9 @@ def _historic(ctx):
 
 
 def _rural(ctx):
+    fact = (ctx["city"].get("federal_facts") or {}).get("usda515")
+    if fact:  # researched per city, e.g. a small town the Census counts as urban but USDA treats as rural
+        return fact["location"], fact["note"]
     if ctx["flags"].get("rural"):
         return "yes", "Site is outside a Census Urban Area, so it is likely USDA-eligible rural territory."
     return "no", "Site is inside a Census Urban Area; USDA rural housing programs are unlikely to apply."
@@ -105,7 +109,7 @@ FEDERAL_ZONES = [
     {"flag": "opportunity_zone", "label": "Opportunity Zone",
      "title": "Opportunity Zone",
      "text": "A low-income census tract where investors get federal capital gains tax breaks for investing through a Qualified Opportunity Fund. The program became permanent in 2025, with new zone designations starting in 2027.",
-     "meaning": "It can attract investor equity to a project. In New Orleans, an Opportunity Zone location also qualifies for the Restoration Tax Abatement.",
+     "meaning": "It can attract investor equity to a project.",
      "url": "https://opportunityzones.hud.gov/"},
     {"flag": "promise_zone", "label": "Promise Zone",
      "title": "Promise Zone",
@@ -126,9 +130,14 @@ def zone_chips(lookup):
             label = f"DDA: {flags['dda_name']}"
         if z["flag"] == "promise_zone" and flags.get("promise_zone"):
             label = f"Promise Zone: {flags['promise_zone']}"
+        meaning = z["meaning"]
+        if z["flag"] == "opportunity_zone" and lookup["city"].get("oz_note"):
+            meaning += " " + lookup["city"]["oz_note"]
         chips.append({"label": label, "on": on, "title": z["title"], "text": z["text"],
-                      "meaning": z["meaning"] if on else "This site is not in one, so this benefit doesn't apply here.",
+                      "meaning": meaning if on else "This site is not in one, so this benefit doesn't apply here.",
                       "url": z["url"]})
+    state_credit = lookup["city"].get("state_historic_credit")
+    state_note = f" (plus the {state_credit['rate_text']} {state_credit['name']})" if state_credit else ""
     for listing in lookup.get("nr_listings") or []:
         landmark = " It is also a National Historic Landmark." if listing.get("national_historic_landmark") else ""
         chips.append({
@@ -137,8 +146,8 @@ def zone_chips(lookup):
             "text": (f"The building at this address is individually listed on the National Register of Historic Places "
                      f"(reference #{listing['reference_number']}" + (f", listed {listing['listed']}" if listing.get("listed") else "")
                      + f").{landmark} Listing recognizes its history; it doesn't by itself restrict what a private owner does."),
-            "meaning": ("A certified rehabilitation can qualify for the 20% federal historic tax credit (plus the 25% Louisiana credit "
-                        "in New Orleans), which can be combined with LIHTC. Local historic review rules may also apply."),
+            "meaning": (f"A certified rehabilitation can qualify for the 20% federal historic tax credit{state_note}, "
+                        "which can be combined with LIHTC. Local historic review rules may also apply."),
             "url": listing.get("record_url") or "https://www.nps.gov/subjects/nationalregister/index.htm",
         })
     return chips + cities.district_chips(lookup["city"], lookup["districts"])
@@ -330,8 +339,15 @@ FEDERAL_PROGRAMS = [
 def site_facts(lookup):
     """Location facts federal tests use, computed once per site."""
     city = cities.CITIES_BY_ID[lookup["city"]["id"]]
-    nr_keys = city.get("national_register_districts", [])
-    nr_names = sorted({cities.display_name(n) for k in nr_keys for n in lookup["districts"].get(k, [])})
+    # Entries are district keys, or {"district": key, "name_contains": [...]} when only some of a layer's
+    # districts are on the National Register.
+    nr_names = set()
+    for entry in city.get("national_register_districts", []):
+        key, wanted = (entry, None) if isinstance(entry, str) else (entry["district"], entry.get("name_contains"))
+        for n in lookup["districts"].get(key, []):
+            if not wanted or any(w.lower() in n.lower() for w in wanted):
+                nr_names.add(cities.display_name(n))
+    nr_names = sorted(nr_names)
     return {
         "flags": lookup["flags"],
         "site": lookup["site"],

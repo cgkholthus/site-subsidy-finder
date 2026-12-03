@@ -1,0 +1,257 @@
+{
+  "id": "park_city",
+  "name": "Park City, UT",
+  "state_name": "Utah",
+  "place_geoid": "4958070",
+  "last_reviewed": "2026-11-30",
+  "local_context": "Park City is a resort town where land and construction costs are high and most of the workforce commutes in. The City requires affordable housing from large developments (20% of residential units in Master Planned Developments and annexations, under Housing Resolution 12-2025), builds and subsidizes housing itself, and can waive fees for affordable projects. Rental deed restrictions target households at or below 100% of the local Workforce Wage, about 56% of area median income. State money comes from Utah Housing Corporation (federal and Utah state housing tax credits) and the Olene Walker Housing Loan Fund.",
+  "state_historic_credit": {"id": "ut_historic_credit", "name": "Utah residential historic credit", "rate": 0.2, "rate_text": "20%"},
+  "districts": {
+    "historic": {
+      "label": "historic district",
+      "url": "https://services1.arcgis.com/wmY050uFnMPcgSCc/arcgis/rest/services/Historic_District/FeatureServer/0",
+      "constant": "Park City Historic District",
+      "display": "Park City's historic district",
+      "about": {
+        "title": "Park City historic district",
+        "text": "Park City's local historic district covers Old Town and the Main Street area. New construction, additions and exterior changes go through Historic District Design Review against the city's design guidelines.",
+        "meaning": "Plan time and design for historic review. A building listed on the National Register (individually or in the Main Street historic district) can qualify for the 20% federal credit and, if residential, Utah's 20% state credit.",
+        "url": "https://parkcity.municipalcodeonline.com/book?type=ordinances#name=15_Land_Management_Code"
+      }
+    },
+    "zoning": {
+      "label": "zone",
+      "url": "https://services1.arcgis.com/wmY050uFnMPcgSCc/arcgis/rest/services/Zoning/FeatureServer/0",
+      "field": "Name",
+      "display": "the {name} zone",
+      "about": {
+        "title": "Park City zoning district",
+        "text": "The base zoning district from the Park City Land Management Code. It sets uses, height and density for the site.",
+        "meaning": "An Affordable Master Planned Development isn't held to the zone's density (except in the Historic Commercial Business zone), so a mostly affordable project may fit more homes than the zone allows.",
+        "url": "https://parkcity.municipalcodeonline.com/book?type=ordinances#name=15_Land_Management_Code"
+      },
+      "patterns": [
+        {
+          "contains": "Historic",
+          "title": "Historic zoning district",
+          "text": "One of Park City's historic zones (Old Town and Main Street). These zones carry the city's historic design rules.",
+          "meaning": "Expect Historic District Design Review for new buildings and exterior changes.",
+          "url": "https://parkcity.municipalcodeonline.com/book?type=ordinances#name=15_Land_Management_Code"
+        }
+      ]
+    }
+  },
+  "national_register_districts": [],
+  "programs": [
+    {
+      "id": "ut_uhc_lihtc",
+      "name": "Utah Housing Corporation 9% and 4% LIHTC",
+      "level": "state",
+      "type": "Tax credit",
+      "agency": "Utah Housing Corporation (UHC)",
+      "summary": "UHC awards federal housing tax credits under its 2027 Qualified Allocation Plan (approved by the Governor May 12, 2026): 9% credits in a competitive round, usually once a year, and 4% credits with UHC tax-exempt bonds. Underwriting requires debt coverage of 1.15 to 1.25 and vacancy of 5% to 8% (7% to 10% for projects under 26 units).",
+      "amount": "Up to $2,500,000 a year of 9% credits per project",
+      "eligibility": "Rental housing meeting a federal set-aside (20/50, 40/60 or income averaging). Developers may hold at most four open 9% projects.",
+      "limits": "No single project may receive more than $2,500,000 in annual 9% credits, and no developer or related party more than $2,500,000 per competitive cycle (2027 QAP, Maximum Housing Credit Allocation).",
+      "deadline": "Annual 9% round; 4% with bonds year-round",
+      "url": "https://utahhousingcorp.org/pdf/2027_QAP_Governor_Approved.pdf",
+      "area": null,
+      "project_rules": [
+        {"field": "tenure", "is": "rental", "fail": "Housing tax credits fund rental housing only."},
+        {"field": "ami", "max": 60, "fail": "LIHTC units must be restricted to 60% AMI or below (or average 60% under income averaging)."}
+      ],
+      "contact": "uhc"
+    },
+    {
+      "id": "ut_state_lihtc",
+      "name": "Utah State Housing Credit",
+      "level": "state",
+      "type": "Tax credit",
+      "agency": "Utah Housing Corporation (UHC)",
+      "summary": "A Utah state tax credit for affordable rental housing (Utah Code 59-7-607 and 59-10-1010), allocated by UHC to 9% and 4% projects alongside federal credits. Up to $10,000,000 of state credits can be awarded each year, in two rounds.",
+      "amount": "Up to $750,000 a year per project ($1,000,000 for supportive housing)",
+      "eligibility": "Rental projects receiving federal 9% or 4% credits that show the state credit is needed and helps create more units.",
+      "limits": "$750,000 annual state credits per project ($1,000,000 for supportive housing); related parties may hold at most $1,500,000 in state credits on projects that haven't closed with their investor.",
+      "deadline": "Two state credit rounds a year",
+      "url": "https://utahhousingcorp.org/pdf/2027_QAP_Governor_Approved.pdf",
+      "area": null,
+      "best_status": "check",
+      "project_rules": [
+        {"field": "tenure", "is": "rental", "fail": "The state housing credit funds rental housing only."},
+        {"field": "ami", "max": 60, "fail": "State credits go with federal LIHTC units at 60% AMI or below."}
+      ],
+      "contact": "uhc"
+    },
+    {
+      "id": "ut_owhlf",
+      "name": "Olene Walker Housing Loan Fund (multifamily)",
+      "level": "state",
+      "type": "Gap loan",
+      "agency": "Utah Division of Housing and Community Development",
+      "summary": "Utah's main state gap lender for affordable rental housing. It also carries Utah's federal HOME and Housing Trust Fund money. Recent 2026 awards were low- or no-interest deferred loans (for example, $2,000,000 of HOME as a 30-year 0% deferred loan), usually conditioned on the project's other funding, such as a state LIHTC award.",
+      "amount": "Project-specific; recent multifamily loans up to about $2,000,000",
+      "eligibility": "Acquisition, construction or rehabilitation of affordable rental housing for low-income households; federal sources add HOME rules (environmental review, Build America Buy America).",
+      "deadline": "Board meets several times a year",
+      "url": "https://housing.utah.gov/affordable-housing/owhlf/",
+      "area": null,
+      "project_rules": [
+        {"field": "ami", "max": 80, "fail": "Olene Walker funds serve households at or below 80% AMI."}
+      ],
+      "contact": "ut_hcd"
+    },
+    {
+      "id": "ut_historic_credit",
+      "name": "Utah Historic Preservation Tax Credit (residential)",
+      "level": "state",
+      "type": "Tax credit",
+      "agency": "Utah State Historic Preservation Office",
+      "summary": "A 20% nonrefundable state tax credit for rehabilitating historic buildings used as owner-occupied homes or residential rentals. For rentals it can be combined with the 20% federal credit.",
+      "amount": "20% of qualified rehabilitation costs",
+      "eligibility": "The building must be listed on the National Register (or have a pending nomination), stay residential after rehabilitation, and have its work approved by the State Historic Preservation Office before the project is finished.",
+      "deadline": "Apply before work is completed",
+      "url": "https://ushpo.utah.gov/shpo/financial-incentives/",
+      "area": {"flag": "nr_listed", "outside_status": "check", "outside_note": "The building would need to be on the National Register (individually or in a listed district) or have a pending nomination."},
+      "project_rules": [
+        {"field": "construction", "is": "rehab", "fail": "Only applies to rehabilitating an existing historic building."}
+      ],
+      "contact": "ut_shpo"
+    },
+    {
+      "id": "pc_housing_resolution",
+      "name": "Park City affordable housing requirement (Housing Resolution 12-2025)",
+      "level": "city",
+      "type": "Requirement",
+      "kind": "requirement",
+      "agency": "Park City Municipal Corporation, Affordable Housing",
+      "summary": "Master Planned Developments and annexations must provide affordable housing equal to 20% of the project's residential unit equivalents (900 square feet of net livable space equals one Affordable Unit Equivalent). Commercial projects mitigate 20% of the employees they generate. Units can be built on site, elsewhere in the Park City School District, by deed-restricting existing units, by giving land, or, if the Housing Authority agrees, by a fee in lieu.",
+      "amount": "Requirement, not funding",
+      "eligibility": "Applies to new housing and commercial development approved as a Master Planned Development or annexation. Rental units target households at or below 100% of the Park City Workforce Wage (about 56% AMI). Adopted June 12, 2025.",
+      "deadline": "Set during the development approval (Mitigation Plan)",
+      "url": "https://s3-us-west-2.amazonaws.com/municipalcodeonline.com-new/parkcity/resolutions/documents/1750880306_12-2025_Affordable_Housing_Guidelines.pdf",
+      "area": null,
+      "best_status": "check",
+      "project_rules": [
+        {"field": "construction", "is": "new", "fail": "The requirement applies to new development."}
+      ],
+      "contact": "pc_housing"
+    },
+    {
+      "id": "pc_fee_waiver",
+      "name": "Park City fee waivers and project subsidies",
+      "level": "city",
+      "type": "Fee waiver / subsidy",
+      "agency": "Park City Council",
+      "summary": "For affordable projects that aren't fulfilling a Master Planned Development or annexation obligation, the City Council can waive up to 100% of city fees, including impact fees, and subsidize up to 20% of project costs, case by case. Projects meeting an MPD obligation qualify only if they build more units than required or serve lower incomes than required.",
+      "amount": "Up to 100% of fees and up to 20% of project costs",
+      "eligibility": "Affordable housing approved by the City Council; the amount depends on the household incomes the project targets.",
+      "deadline": "Negotiated with the City",
+      "url": "https://s3-us-west-2.amazonaws.com/municipalcodeonline.com-new/parkcity/resolutions/documents/1750880306_12-2025_Affordable_Housing_Guidelines.pdf",
+      "area": null,
+      "project_rules": [
+        {"field": "ami", "max": 80, "fail": "Waivers and subsidies are for income-restricted affordable housing."}
+      ],
+      "contact": "pc_housing"
+    },
+    {
+      "id": "pc_ampd",
+      "name": "Affordable Master Planned Development (AMPD)",
+      "level": "city",
+      "type": "Zoning incentive",
+      "agency": "Park City Planning Department",
+      "summary": "Land Management Code Chapter 15-6.1 (Ordinance 2021-10) lets mostly affordable projects build more homes, taller interiors and less parking than the base zone allows. Density isn't set by the underlying zone (except in the Historic Commercial Business zone); perimeter height follows the zone.",
+      "amount": "Density, height and parking relief",
+      "eligibility": "At least 10 residential unit equivalents (20,000 square feet), with at least 50% of the residential unit equivalents deed-restricted affordable. Nightly rentals and timeshares are prohibited.",
+      "deadline": "Through the development review process",
+      "url": "https://engageparkcity.org/housing-lmc",
+      "area": null,
+      "project_rules": [
+        {"field": "units", "min": 10, "fail": "An AMPD needs at least 10 residential unit equivalents."},
+        {"field": "ami", "max": 80, "fail": "At least half of an AMPD must be deed-restricted affordable units."}
+      ],
+      "contact": "pc_planning"
+    },
+    {
+      "id": "pc_historic_review",
+      "name": "Historic District Design Review",
+      "level": "neighborhood",
+      "type": "Requirement",
+      "kind": "requirement",
+      "agency": "Park City Planning Department",
+      "summary": "Inside Park City's historic district, new buildings, additions and exterior changes are reviewed against the Design Guidelines for Historic Districts and Historic Sites.",
+      "amount": "Review requirement",
+      "eligibility": "Applies to sites in the historic district.",
+      "deadline": "Before building permits",
+      "url": "https://parkcity.municipalcodeonline.com/book?type=ordinances#name=15_Land_Management_Code",
+      "area": {"any": [{"district": "historic"}, {"flag": "nr_listed"}], "outside_status": "not_applicable", "outside_note": "The site isn't in Park City's historic district."},
+      "project_rules": null,
+      "contact": "pc_planning"
+    }
+  ],
+  "federal_facts": {
+    "home": {"location": "yes", "note": "Park City isn't a HOME participating jurisdiction; Utah's state HOME money is awarded through the Olene Walker Housing Loan Fund."},
+    "cdbg": {"location": "yes", "note": "Park City isn't a CDBG entitlement city. Summit County projects compete for Utah's small-cities CDBG through the Mountainland Association of Governments' rating and ranking."}
+  },
+  "market": {
+    "as_of": "November 2026",
+    "cost_per_unit": {
+      "value": 500000,
+      "note": "No published Park City award costs were found. Resort-area land and construction costs are among Utah's highest, so this is a rough starting point; replace it with your own budget.",
+      "url": "https://www.parkcity.gov/community/affordable_housing/index.php",
+      "evidence": "estimate"
+    },
+    "rent": {
+      "value": 2125,
+      "note": "HUD FY2026 for Summit County, UT: 60% AMI income limit is $90,600 for 3 people, so the 2-bedroom maximum rent is about $2,265 a month, less about $140 for utilities. Park City's own deed restrictions target lower rents (about 56% AMI).",
+      "url": "https://www.huduser.gov/datasets/il/il2026/summary-mtsp?year=2026&reporttype_mtsp=county&states=49&counties=4904399999",
+      "evidence": "published"
+    },
+    "dscr": {
+      "value": 1.2,
+      "note": "UHC requires debt coverage between 1.15 and 1.25 on hard debt (2027 QAP, Exhibit 4A).",
+      "url": "https://utahhousingcorp.org/pdf/2027_QAP_Governor_Approved.pdf",
+      "evidence": "published"
+    },
+    "vacancy": {
+      "value": 7,
+      "note": "UHC accepts 5% to 8% vacancy (7% to 10% for projects under 26 units) (2027 QAP, Exhibit 4A).",
+      "url": "https://utahhousingcorp.org/pdf/2027_QAP_Governor_Approved.pdf",
+      "evidence": "published"
+    },
+    "rent_growth": {
+      "value": 2,
+      "note": "UHC sets expense inflation 1 point above income inflation; 2% income and 3% expenses follows that rule.",
+      "url": "https://utahhousingcorp.org/pdf/2027_QAP_Governor_Approved.pdf",
+      "evidence": "published"
+    },
+    "expense_growth": {
+      "value": 3,
+      "note": "UHC sets expense inflation 1 point above income inflation (2027 QAP, Exhibit 4A).",
+      "url": "https://utahhousingcorp.org/pdf/2027_QAP_Governor_Approved.pdf",
+      "evidence": "published"
+    },
+    "lihtc_price": {
+      "value": 0.83,
+      "note": "2026 national LIHTC pricing: Novogradac Q1 2026 medians $0.80-$0.89; mid-2026 survey average 82.7 cents.",
+      "url": "https://www.bisnow.com/national/news/affordable-housing/affordable-housing-gaps-funding-lihtc-134169",
+      "evidence": "published"
+    },
+    "lihtc9_cap": {
+      "value": 2500000,
+      "note": "UHC's 2027 QAP: no single project may receive more than $2,500,000 in annual 9% credits.",
+      "url": "https://utahhousingcorp.org/pdf/2027_QAP_Governor_Approved.pdf",
+      "evidence": "published"
+    }
+  },
+  "agencies": {
+    "uhc": {"name": "Utah Housing Corporation, Multifamily Finance", "phone": "(801) 902-8200", "url": "https://utahhousingcorp.org/multifamily/"},
+    "ut_hcd": {"name": "Utah Division of Housing and Community Development (Olene Walker Housing Loan Fund)", "phone": "(801) 468-0145", "url": "https://housing.utah.gov/affordable-housing/owhlf/"},
+    "ut_shpo": {"name": "Utah State Historic Preservation Office", "phone": "(801) 245-7277", "url": "https://ushpo.utah.gov/shpo/financial-incentives/"},
+    "ut_cdbg": {"name": "Utah CDBG program (applications through Mountainland Association of Governments)", "url": "https://housing.utah.gov/community-development/cdbg/"},
+    "pc_housing": {"name": "Park City Affordable Housing", "url": "https://www.parkcity.gov/community/affordable_housing/index.php"},
+    "pc_planning": {"name": "Park City Planning Department", "url": "https://parkcity.municipalcodeonline.com/book?type=ordinances#name=15_Land_Management_Code"},
+    "cdfi": {"name": "CDFI Fund Help Desk (U.S. Treasury)", "phone": "(202) 653-0421", "email": "cdfihelp@cdfi.treas.gov", "url": "https://www.cdfifund.gov/contact"},
+    "hud_mf": {"name": "HUD Office of Multifamily Housing", "phone": "(202) 708-1112", "url": "https://www.hud.gov/program_offices/housing/mfh/progdesc/rentcoophsg221d3n4"},
+    "fhlb": {"name": "FHLBank Des Moines (serves Utah)", "phone": "(800) 544-3452", "url": "https://www.fhlbdm.com/"}
+  },
+  "federal_contacts": {"lihtc9": "uhc", "lihtc4": "uhc", "htf": "ut_hcd", "s811": "ut_hcd", "home": "ut_hcd", "cdbg": "ut_cdbg", "nmtc": "cdfi", "cmf": "cdfi", "htc": "ut_shpo", "fha221d4": "hud_mf", "s202": "hud_mf", "fhlb_ahp": "fhlb"}
+}

@@ -169,3 +169,41 @@ The page now accepts a land purchase price and, for renovations, an existing bui
 - `tests/check_stack.py` adds project D (Portland renovation, 50 units at $450,000, QCT, $1.2 million land, $6 million building). The page matches on all 9 figures compared (`tests/page_numbers_2026-11-18.json`): 9% equity $16,106,938 from $14,535,000 of rehab basis × 130% × 9% plus $6,000,000 × 4%.
 - Projects A-C are unchanged when no purchase prices are entered.
 - A note warns when the purchase prices leave little or nothing for construction.
+
+## 6. Four new cities (2026-11-30)
+
+Park City, UT; San Diego, CA; Seattle, WA; and York, NE were added with the same research recipe as New Orleans and Portland.
+
+**Sources for the capital stack numbers**
+
+| City | 9% cap per project | Underwriting | Rent (HUD FY2026, 60% AMI, 2-bedroom) |
+|---|---|---|---|
+| Park City | $2,500,000 (UHC 2027 QAP, approved May 12, 2026) | debt coverage 1.15-1.25, vacancy 5-8%, expenses grow 1 point faster than income (QAP Exhibit 4A) | $2,265 maximum (Summit County) |
+| San Diego | $2,800,000 (2026 TCAC Regulations 10325(f)(9)(C)) | debt coverage at least 1.15, income +2.5% and expenses +3.5% a year (10327(g)); draft 2027 operating minimum $6,700 | $2,362 maximum |
+| Seattle | $2,733,148 (WSHFC 2027 limits) | not published in the 9% policies; general defaults used | $2,220 maximum (Seattle-Bellevue HMFA) |
+| York | about $1,370,000, an estimate (NIFA caps a development at 20% of Nebraska's annual authority) | not found; general defaults used | $1,333 maximum (York County) |
+
+Costs per unit: York uses three rural Nebraska 2027 9% applications ($268,472-$298,652 per unit, published). Park City, San Diego and Seattle are labeled estimates (San Diego and Seattle cite TCAC basis limits and WSHFC cost limits).
+
+**Map layers** were tested at the addresses in CLAUDE.md:
+- Park City's historic district and zoning (city ArcGIS Online);
+- San Diego's Housing Solutions areas (with a 25 m buffer, since they're parcel shapes), historic districts and community planning areas (webmaps.sandiego.gov);
+- Seattle's MHA fee areas, landmark and special review districts, urban villages and neighborhoods (City of Seattle ArcGIS Online).
+
+**NMTC tracts** were regenerated from the CDFI Fund file for all six states. The rebuilt file reproduces the old Louisiana and Oregon entries exactly (0 differences in 2,389 tracts).
+
+**Tests:** `tests/test_screening.py` now has one case per new city:
+- Park City Affordable MPD at 9 vs 10 units;
+- San Diego inclusionary at 9 vs 10 units;
+- Seattle MFTE at 3 vs 4 units;
+- York Rural Workforce Housing Fund at 80% vs 120% AMI.
+
+All 36 checks pass. `tests/check_stack.py` still matches the page. On the capital stack page, Park City renovations show Utah's 20% residential historic credit and York shows Nebraska's 20%. The chatbot answered a Seattle MFTE question with a citation and contact.
+
+**Links:** all 56 links in the new city files load. History Nebraska and the San Diego Housing Commission show a bot check to automated requests, but load for people.
+
+**Known gaps:**
+- Address autocomplete covers only New Orleans and Portland.
+- York has no city map layers.
+- The California, Utah and Nebraska state housing credits aren't calculated; users enter expected equity.
+- Seattle and York underwriting defaults aren't from published agency rules.

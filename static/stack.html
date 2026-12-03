@@ -73,7 +73,7 @@
           <fieldset id="historic-options">
             <legend>Historic tax credits (rental renovations only)</legend>
             <label class="check"><input type="checkbox" name="htc"> Federal historic credit (20%)</label>
-            <label class="check" id="la-htc-option"><input type="checkbox" name="la_historic_credit"> Louisiana historic credit (25%)</label>
+            <label class="check" id="state-htc-option" hidden><input type="checkbox" name="state_htc"> <span id="state-htc-label">State historic credit</span></label>
           </fieldset>
         </div>
         <p class="hint">Not sure if a site is in a Qualified Census Tract or Difficult Development Area? Look it up with "Use a site address" or the Subsidy Finder.</p>
@@ -83,7 +83,7 @@
         <input id="site-address" type="text" placeholder="e.g. 920 SW 3rd Ave, Portland, OR 97204" aria-label="Site address" required>
         <button type="submit">Load site</button>
       </form>
-      <p id="site-hint" class="hint" hidden>Pulls in the programs that may apply at a New Orleans or Portland address, plus any answers from the Subsidy Finder's project form.</p>
+      <p id="site-hint" class="hint" hidden>Pulls in the programs that may apply at an address in New Orleans, Portland, Park City, San Diego, Seattle or York, Nebraska, plus any answers from the Subsidy Finder's project form.</p>
       <div id="site-banner" class="site-banner" hidden></div>
     </section>
 

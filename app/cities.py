@@ -35,11 +35,6 @@ def city_for(site):
     return CITIES.get(site.get("place_geoid") or "")
 
 
-def district_jobs(city):
-    """(key, layer_url, field) for every district layer the city's rules use."""
-    return [(key, d["url"], d["field"]) for key, d in city["districts"].items()]
-
-
 def _matches(rule, city, districts, flags):
     """Descriptions of what the site is inside, for this rule; empty if it doesn't match."""
     if "any" in rule:

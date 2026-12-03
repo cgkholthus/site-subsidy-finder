@@ -23,6 +23,12 @@ LIHTC_LAYER = "LIHTC/FeatureServer/0"
 # Address autocomplete: each city's own official address data.
 NOLA_ADDRESSES = "https://maps.nola.gov/server/rest/services/Addresses/Site_Address_Point/MapServer/0/query"
 PDX_SUGGEST = "https://www.portlandmaps.com/arcgis/rest/services/Public/Address_Geocoding_PDX/GeocodeServer/suggest"
+# Official address points for the newer cities: Utah's statewide file (UGRC), San Diego's city address points,
+# Seattle's Master Address File and Nebraska's statewide file (NG911 address points).
+UT_ADDRESSES = "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahAddressPoints/FeatureServer/0/query"
+SD_ADDRESSES = "https://webmaps.sandiego.gov/arcgis/rest/services/GeocoderMerged/MapServer/2/query"
+SEA_ADDRESSES = "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Active_Addresses_(MAF)NEW/FeatureServer/0/query"
+NE_ADDRESSES = "https://gis.ne.gov/Enterprise/rest/services/Address_Points/FeatureServer/0/query"
 MAX_SUGGESTIONS = 5
 NEARBY_RADIUS_METERS = 1609  # one mile
 
@@ -110,9 +116,15 @@ def _point_query(layer, lon, lat, extra=None):
     return [f["attributes"] for f in data.get("features", [])]
 
 
-def _district_names(layer_url, field, lon, lat):
-    """Names of the city district features (TIF, historic, zoning overlay...) that contain the point."""
-    data = _get_json(f"{layer_url}/query", {
+def _district_names(layer, lon, lat):
+    """Names of the city district features (TIF, historic, zoning overlay...) that contain the point.
+
+    Optional layer settings: "where" filters features (e.g. only historic overlays), "buffer_m" also counts
+    features within that many meters (for parcel-based layers, since the geocoded point often sits in the
+    street), and "constant" names every match the same (for layers whose features have no name field).
+    """
+    field = layer.get("field") or "OBJECTID"
+    params = {
         "geometry": json.dumps({"x": lon, "y": lat, "spatialReference": {"wkid": 4326}}),
         "geometryType": "esriGeometryPoint",
         "inSR": 4326,
@@ -120,10 +132,18 @@ def _district_names(layer_url, field, lon, lat):
         "outFields": field,
         "returnGeometry": "false",
         "f": "json",
-    })
+    }
+    if layer.get("where"):
+        params["where"] = layer["where"]
+    if layer.get("buffer_m"):
+        params.update({"distance": layer["buffer_m"], "units": "esriSRUnit_Meter"})
+    data = _get_json(f"{layer['url']}/query", params)
     if "error" in data:
         raise LookupError_(data["error"].get("message", "City map query failed"))
-    names = [str(f["attributes"].get(field) or "").strip() for f in data.get("features", [])]
+    features = data.get("features", [])
+    if layer.get("constant"):
+        return [layer["constant"]] if features else []
+    names = [str(f["attributes"].get(field) or "").strip() for f in features]
     return sorted({n for n in names if n})
 
 
@@ -232,8 +252,8 @@ def lookup_site(address):
     jobs = {name: (_point_query, (layer, lon, lat)) for name, layer in HUD_LAYERS.items()}
     jobs["nearby_lihtc"] = (_nearby_lihtc, (lon, lat))
     jobs["nrhp"] = (_nrhp_listings, (site,))
-    for key, url, field in cities.district_jobs(city):
-        jobs["district:" + key] = (_district_names, (url, field, lon, lat))
+    for key, layer in city["districts"].items():
+        jobs["district:" + key] = (_district_names, (layer, lon, lat))
 
     results, errors = {}, {}
     with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
@@ -313,22 +333,140 @@ def _pdx_suggest(text):
             if not s.get("isCollection") and ", portland, or" in s["text"].lower()]
 
 
+DIRECTIONS = {"N", "S", "E", "W", "NE", "NW", "SE", "SW"}
+POST_TYPES = {"STREET": "St", "AVENUE": "Ave", "DRIVE": "Dr", "ROAD": "Rd", "BOULEVARD": "Blvd", "COURT": "Ct",
+              "PLACE": "Pl", "LANE": "Ln", "CIRCLE": "Cir", "PARKWAY": "Pkwy", "HIGHWAY": "Hwy", "TERRACE": "Ter"}
+
+
+def _words(text):
+    """Address words in a comparable form: "100 East 4th Street" -> ["100", "E", "4TH", "ST"]; "04TH" -> "4TH"."""
+    out = []
+    for w in re.sub(r"[^A-Z0-9 ]", " ", text.upper()).split():
+        w = STREET_WORDS.get(w, w)
+        out.append(re.sub(r"^0+(?=\d)", "", w))
+    return out
+
+
+def _street_parts(text):
+    """(house number, direction or None, first street word, typed words) from "100 E 4th St"; None if no street yet."""
+    words = _words(text.split(",")[0])
+    if len(words) < 2 or not words[0].isdigit():
+        return None
+    direction = words[1] if words[1] in DIRECTIONS and len(words) > 2 else None
+    street = words[2] if direction else words[1]
+    return int(words[0]), direction, street, words
+
+
+def _keep_matching(candidates, typed):
+    """Candidates whose street address starts with what was typed (the last typed word may be partial)."""
+    out, seen = [], set()
+    for full in candidates:
+        words = _words(full.split(",")[0])
+        key = (tuple(words), full.split(",")[1].strip() if "," in full else "")
+        if key in seen:  # the same address listed twice (e.g. once without a ZIP code)
+            continue
+        if len(words) >= len(typed) and words[: len(typed) - 1] == typed[:-1] and words[len(typed) - 1].startswith(typed[-1]):
+            seen.add(key)
+            out.append(full)
+    return out[:MAX_SUGGESTIONS]
+
+
+def _query_points(url, where, fields, timeout=8):
+    data = _get_json(url, {"where": where, "outFields": fields, "returnGeometry": "false",
+                           "resultRecordCount": 40, "f": "json"}, timeout=timeout)
+    return [f["attributes"] for f in data.get("features", [])]
+
+
+def _sql(text):
+    return text.replace("'", "''")
+
+
+def _pc_suggest(text):
+    parts = _street_parts(text)
+    if not parts:
+        return []
+    number, direction, street, typed = parts
+    prefix = f"{number} {direction + ' ' if direction else ''}{street}"
+    # UGRC's City field is the postal city, so a few Park City mailing addresses are outside city limits;
+    # the lookup itself still checks the city boundary.
+    rows = _query_points(UT_ADDRESSES, f"AddNum = '{number}' AND City LIKE 'PARK CITY%' AND FullAdd LIKE '{_sql(prefix)}%'",
+                         "FullAdd,ZipCode")
+    return _keep_matching([f"{r['FullAdd']}, Park City, UT {r['ZipCode'] or ''}".strip() for r in rows], typed)
+
+
+def _sd_suggest(text):
+    parts = _street_parts(text)
+    if not parts:
+        return []
+    number, direction, street, typed = parts
+    # Numbered streets are stored with two digits ("04TH").
+    stored = re.sub(r"^(\d)(?=\D|$)", r"0\1", street)
+    where = f"ADDRJUR = 'SD' AND ADDRNMBR = {number} AND ADDRNAME LIKE '{_sql(stored)}%'"
+    if direction:
+        where += f" AND ADDRPDIR = '{direction}'"
+    rows = _query_points(SD_ADDRESSES, where, "ADDRNMBR,ADDRPDIR,ADDRNAME,ADDRSFX,ADDRZIP")
+    out = []
+    for r in rows:
+        name = re.sub(r"^0+(?=\d)", "", r["ADDRNAME"] or "")
+        street_text = " ".join(x for x in (str(int(r["ADDRNMBR"])), r["ADDRPDIR"], name, r["ADDRSFX"]) if x)
+        out.append(f"{street_text}, San Diego, CA {r['ADDRZIP'] or ''}".strip())
+    return _keep_matching(out, typed)
+
+
+def _sea_suggest(text):
+    parts = _street_parts(text)
+    if not parts:
+        return []
+    number, direction, street, typed = parts
+    prefix = f"{number} {direction + ' ' if direction else ''}{street}"
+    rows = _query_points(SEA_ADDRESSES, f"CITY = 'SEATTLE' AND UPPER(MAF_ADDRESS) LIKE '{_sql(prefix)}%'", "MAF_ADDRESS,ZIP")
+    return _keep_matching([f"{r['MAF_ADDRESS']}, Seattle, WA {r['ZIP'] or ''}".strip() for r in rows], typed)
+
+
+def _york_suggest(text):
+    parts = _street_parts(text)
+    if not parts:
+        return []
+    number, direction, street, typed = parts
+    where = f"A3 = 'YORK' AND Add_Number = {number} AND UPPER(St_Name) LIKE '{_sql(street)}%'"
+    rows = _query_points(NE_ADDRESSES, where, "Add_Number,St_PreDir,St_Name,St_PosTyp")
+    out = []
+    for r in rows:
+        pre = (r["St_PreDir"] or "").strip().upper()
+        pre = STREET_WORDS.get(pre, pre)
+        post = (r["St_PosTyp"] or "").strip()
+        post = POST_TYPES.get(post.upper(), post)
+        name = (r["St_Name"] or "").strip()
+        name = name.lower() if re.match(r"^\d", name) else name.title()
+        out.append(f"{' '.join(x for x in (str(r['Add_Number']), pre, name, post) if x)}, York, NE 68467")
+    return _keep_matching(out, typed)
+
+
+# Which city's address service to ask; words after the first comma (city or state) narrow it down.
+SUGGEST_SOURCES = [
+    (_nola_suggest, ("new orleans", "louisiana", " la")),
+    (_pdx_suggest, ("portland", "oregon", " or")),
+    (_pc_suggest, ("park city", "utah", " ut")),
+    (_sd_suggest, ("san diego", "california", " ca")),
+    (_sea_suggest, ("seattle", "washington", " wa")),
+    (_york_suggest, ("york", "nebraska", " ne")),
+]
+
+
 def suggest(text):
-    """Address suggestions from New Orleans and Portland as the user types (needs a house number first)."""
+    """Address suggestions from each supported city's official address data as the user types (needs a house
+    number and the start of the street first)."""
     text = _clean_query(text)
     if len(text) < 4 or not re.match(r"^\d+\s+\S", text):
         return []
-    lower = text.lower()
-    sources = []
-    if "portland" not in lower and " or" not in lower:
-        sources.append(_nola_suggest)
-    if "new orleans" not in lower and " la" not in lower:
-        sources.append(_pdx_suggest)
+    hint = " " + text.split(",", 1)[1].lower() if "," in text else ""
+    named = [fn for fn, words in SUGGEST_SOURCES if any(w in hint for w in words)] if hint.strip() else []
+    sources = named or [fn for fn, _ in SUGGEST_SOURCES]
     results = []
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=len(sources)) as pool:
         for fut in [pool.submit(fn, text) for fn in sources]:
             try:
                 results.extend(fut.result())
             except Exception:
-                pass  # one city's service being slow or down shouldn't block the other
+                pass  # one city's service being slow or down shouldn't block the others
     return results[: MAX_SUGGESTIONS * 2]

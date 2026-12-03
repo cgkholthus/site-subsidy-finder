@@ -1,0 +1,267 @@
+{
+  "id": "seattle",
+  "name": "Seattle, WA",
+  "state_name": "Washington",
+  "place_geoid": "5363000",
+  "last_reviewed": "2026-11-30",
+  "local_context": "Seattle projects usually combine Washington State Housing Finance Commission tax credits (the King County 9% pool is coordinated with local funders) and state Housing Trust Fund money with Seattle Office of Housing capital from the 2023 Housing Levy and the JumpStart payroll tax. Washington has no state income tax, so there is no state housing or historic tax credit; property tax exemptions (MFTE and the nonprofit exemption) do that work instead. Most new development owes Mandatory Housing Affordability (MHA) units or payments.",
+  "districts": {
+    "mha": {
+      "label": "MHA fee area",
+      "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/MHA_Fee_Areas_1/FeatureServer/0",
+      "field": "FEE_AREA",
+      "display": "the MHA {name}",
+      "about": {
+        "title": "Mandatory Housing Affordability (MHA) fee area",
+        "text": "Seattle's MHA program sets its payment and performance amounts by fee area (Low, Medium, High, and Downtown/South Lake Union) and by the zone's MHA suffix (M, M1 or M2).",
+        "meaning": "New development here likely owes MHA: build affordable units on site or pay a per-square-foot amount that funds Office of Housing projects. Amounts are updated each March.",
+        "url": "https://www.seattle.gov/sdci/codes/codes-we-enforce-(a-z)/mandatory-housing-affordability-(mha)-program"
+      }
+    },
+    "historic": {
+      "label": "historic or special review district",
+      "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Zoning_Overlays-Historic-Special_Review_Districts/FeatureServer/23",
+      "field": "DESCRIPTION",
+      "where": "TYPE = 'HISTORIC' OR DESCRIPTION LIKE '%Special Review%'",
+      "display": "the {name}",
+      "about": {
+        "title": "Seattle landmark or special review district",
+        "text": "One of Seattle's eight landmark and special review districts. A district board reviews new construction, exterior changes and some uses.",
+        "meaning": "Plan time for board review. Contributing buildings in National Register districts (such as Pioneer Square and Pike Place Market) can qualify for the 20% federal historic credit; Washington offers no state historic income tax credit.",
+        "url": "https://www.seattle.gov/neighborhoods/historic-preservation/historic-districts"
+      }
+    },
+    "urban_village": {
+      "label": "urban center or village",
+      "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Urban_Village_Demographic_Area/FeatureServer/0",
+      "field": "UV_AREA",
+      "display": "the {name} urban center or village",
+      "about": {
+        "title": "Urban center or village",
+        "text": "An area Seattle's Comprehensive Plan targets for growth, with more housing, jobs and transit.",
+        "meaning": "Zoning here usually allows more density; Office of Housing NOFAs weigh access to transit and services.",
+        "url": "https://www.seattle.gov/housing/funding-opportunities"
+      }
+    },
+    "neighborhood": {
+      "label": "neighborhood",
+      "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/neighborhood_map_layers/FeatureServer/0",
+      "field": "NEIGH_NAME",
+      "where": "NEIGH_TYPE = 'CRA'",
+      "display": "the {name} neighborhood"
+    }
+  },
+  "national_register_districts": [{"district": "historic", "name_contains": ["Pioneer Square", "Pike Place"]}],
+  "programs": [
+    {
+      "id": "wa_wshfc_9",
+      "name": "WSHFC 9% Housing Tax Credits",
+      "level": "state",
+      "type": "Tax credit",
+      "agency": "Washington State Housing Finance Commission (WSHFC)",
+      "summary": "WSHFC awards competitive 9% credits once a year by geographic pool. In the Seattle/King County pool, WSHFC coordinates priorities with local funders such as the Office of Housing and King County, and King County projects may use the higher per-unit credit limit. Projects in Seattle must also meet WSHFC's total development cost limits ($602,459 for a 2-bedroom unit in 2026).",
+      "amount": "Up to $2,733,148 a year of credits per project (2027 limit)",
+      "eligibility": "Rental housing meeting a federal set-aside; scored under the 9% policies, which reward deeper income targeting.",
+      "limits": "2027 limits: $2,733,148 per project (10% of the state's annual authority), $4,099,723 and 2 projects per applicant, and up to $34,907 (3-bedroom) of annual credit per unit in Seattle/King County.",
+      "deadline": "Annual application round",
+      "url": "https://wshfc.org/multifamily-development/9-housing-credit",
+      "references": [{"title": "WSHFC 2027 credit per unit, per project and per applicant limits", "url": "https://wshfc.org/sites/default/files/2026-11/5c_2027CreditApplicantLimits.pdf"}],
+      "area": null,
+      "project_rules": [
+        {"field": "tenure", "is": "rental", "fail": "Housing tax credits fund rental housing only."},
+        {"field": "ami", "max": 60, "fail": "LIHTC units must be restricted to 60% AMI or below (or average 60% under income averaging)."}
+      ],
+      "contact": "wshfc"
+    },
+    {
+      "id": "wa_wshfc_bond",
+      "name": "WSHFC Bond/Tax Credit Program (4%)",
+      "level": "state",
+      "type": "Tax credit + bonds",
+      "agency": "Washington State Housing Finance Commission (WSHFC)",
+      "summary": "Tax-exempt private activity bonds with 4% housing credits for larger rental projects, allocated by WSHFC.",
+      "amount": "Credit amount set by eligible basis",
+      "eligibility": "Rental housing meeting a federal set-aside and WSHFC's bond program policies.",
+      "deadline": "Per WSHFC's bond allocation schedule",
+      "url": "https://wshfc.org/multifamily-development/bondtax-credit-program",
+      "area": null,
+      "project_rules": [
+        {"field": "tenure", "is": "rental", "fail": "This program funds rental housing only."},
+        {"field": "ami", "max": 60, "fail": "LIHTC units must be restricted to 60% AMI or below (or average 60% under income averaging)."}
+      ],
+      "contact": "wshfc"
+    },
+    {
+      "id": "wa_htf",
+      "name": "Washington State Housing Trust Fund",
+      "level": "state",
+      "type": "Gap loan",
+      "agency": "Washington State Department of Commerce",
+      "summary": "State capital funding for affordable multifamily rental housing, awarded through Commerce's funding rounds (state and federal sources, including preservation and tribal set-asides). The Housing Trust Fund Handbook was updated May 28, 2026.",
+      "amount": "Project-specific",
+      "eligibility": "Affordable rental housing for low-income households under the Housing Trust Fund Handbook.",
+      "deadline": "Per Commerce funding round",
+      "url": "https://www.commerce.wa.gov/multifamily-rental-housing/multifamily-funding/",
+      "area": null,
+      "project_rules": [
+        {"field": "tenure", "is": "rental", "fail": "This round funds rental housing."},
+        {"field": "ami", "max": 80, "fail": "Housing Trust Fund units serve households at or below 80% AMI."}
+      ],
+      "contact": "wa_commerce"
+    },
+    {
+      "id": "wa_nonprofit_exemption",
+      "name": "Nonprofit low-income rental housing property tax exemption (RCW 84.36.560)",
+      "level": "state",
+      "type": "Tax exemption",
+      "agency": "Washington Department of Revenue and the County Assessor",
+      "summary": "Rental housing owned or used by a nonprofit to house qualifying low-income households is exempt from property tax; if under 75% of units are occupied by qualifying households, a partial exemption applies.",
+      "amount": "Full or partial property tax exemption",
+      "eligibility": "Nonprofit owner (or use by a nonprofit) providing rental housing for qualifying households, with the benefit going to the nonprofit.",
+      "deadline": "Apply with the Department of Revenue",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.560",
+      "area": null,
+      "project_rules": [
+        {"field": "tenure", "is": "rental", "fail": "The exemption covers rental housing."},
+        {"field": "owner", "is": "nonprofit", "fail": "The exemption is for nonprofit-owned or nonprofit-used housing."},
+        {"field": "ami", "max": 80, "fail": "Qualifying households have low incomes."}
+      ],
+      "contact": "wa_commerce"
+    },
+    {
+      "id": "kc_hfp",
+      "name": "King County Housing Finance Program",
+      "level": "county",
+      "type": "Gap loan",
+      "agency": "King County Department of Community and Human Services",
+      "summary": "King County's capital funding for affordable housing (federal HOME and local sources). The 2026 round was limited to transit-oriented projects in Shoreline or Kenmore and an invitation-only gap request for projects already holding King County awards (about $15 million in all).",
+      "amount": "Project-specific",
+      "eligibility": "Affordable housing meeting the round's priorities; applications through King County's Agiloft portal.",
+      "deadline": "2026 applications were due in mid-September",
+      "url": "https://kingcounty.gov/en/dept/dchs/human-social-services/housing-homeless-services/funding-opportunities/housing-finance",
+      "area": null,
+      "funding": {"status": "limited", "note": "The 2026 round didn't fund new Seattle projects: it covered Shoreline/Kenmore TOD sites and existing King County awardees."},
+      "project_rules": [
+        {"field": "ami", "max": 80, "fail": "County housing funds serve lower-income households."}
+      ],
+      "contact": "kc_dchs"
+    },
+    {
+      "id": "sea_oh_nofa",
+      "name": "Seattle Office of Housing Rental Housing NOFA",
+      "level": "city",
+      "type": "Gap loan",
+      "agency": "Seattle Office of Housing (OH)",
+      "summary": "OH's yearly capital funding for new production, rehabilitation and acquisition of affordable rental housing. The 2026 notice offered at least $110 million from the 2023 Housing Levy (2024-2030), the JumpStart payroll expense tax (prioritizing 30% AMI housing), federal HOME and other sources.",
+      "amount": "At least $110 million citywide in 2026",
+      "eligibility": "Permanently affordable rental housing in Seattle; levy and JumpStart money generally serves households at or below 60% AMI, with priority for 30% AMI.",
+      "deadline": "2026 applications were due September 17, 2026",
+      "url": "https://seattle.gov/documents/Departments/Housing/FundingOpportunities/2026/2026_RentalHousing_Production_NOFA_final.pdf",
+      "references": [{"title": "Seattle Office of Housing funding opportunities", "url": "https://seattle.gov/housing/funding-opportunities"}],
+      "area": null,
+      "funding": {"status": "closed", "note": "The 2026 round closed September 17, 2026; OH publishes a rental NOFA about once a year."},
+      "project_rules": [
+        {"field": "tenure", "is": "rental", "fail": "This NOFA funds rental housing (OH has separate homeownership NOFAs)."},
+        {"field": "ami", "max": 60, "fail": "OH rental capital generally serves households at or below 60% AMI."}
+      ],
+      "contact": "sea_oh"
+    },
+    {
+      "id": "sea_mfte",
+      "name": "Multifamily Property Tax Exemption (MFTE Program 7)",
+      "level": "city",
+      "type": "Tax exemption",
+      "agency": "Seattle Office of Housing",
+      "summary": "A property tax exemption on the residential improvements of new multifamily buildings, for a set number of years under state law (RCW 84.14), in exchange for income- and rent-restricted homes. Program 7 (Ordinance 127316, effective November 14, 2025) sets a 20% unit set-aside, raises rent and income limits, and requires more family-sized units.",
+      "amount": "Property tax exemption on residential improvements",
+      "eligibility": "New multifamily housing that sets aside 20% of units at the Program 7 income levels; apply at least 180 days before the temporary certificate of occupancy.",
+      "deadline": "At least 180 days before project completion",
+      "url": "https://seattle.gov/housing/housing-developers/multifamily-tax-exemption/mfte-program-7",
+      "area": null,
+      "project_rules": [
+        {"field": "construction", "is": "new", "fail": "MFTE is for new multifamily buildings."},
+        {"field": "units", "min": 4, "fail": "State law limits MFTE to multifamily buildings (4 or more units)."}
+      ],
+      "contact": "sea_mfte"
+    },
+    {
+      "id": "sea_mha",
+      "name": "Mandatory Housing Affordability (MHA)",
+      "level": "neighborhood",
+      "type": "Requirement",
+      "kind": "requirement",
+      "agency": "Seattle Department of Construction and Inspections",
+      "summary": "In zones with an MHA suffix and in Downtown and South Lake Union, new residential and commercial development must either include affordable units (performance) or pay a per-square-foot amount (payment) that funds Office of Housing projects. Amounts depend on the fee area and suffix and update each March; the City Council expected to consider a temporary cut to residential payments in December 2026.",
+      "amount": "Requirement, not funding",
+      "eligibility": "Applies to new development in MHA zones; check the zone suffix (M, M1, M2) on the City's zoning map. Affordable projects funded by OH generally meet it through performance.",
+      "deadline": "At permit",
+      "url": "https://www.seattle.gov/sdci/codes/codes-we-enforce-(a-z)/mandatory-housing-affordability-(mha)-program",
+      "area": {"district": "mha", "outside_note": "The site isn't in an MHA fee area."},
+      "project_rules": [
+        {"field": "construction", "is": "new", "fail": "MHA applies to new development."}
+      ],
+      "contact": "sea_sdci"
+    },
+    {
+      "id": "sea_historic_review",
+      "name": "Landmark and special review district review",
+      "level": "neighborhood",
+      "type": "Requirement",
+      "kind": "requirement",
+      "agency": "Seattle Department of Neighborhoods, Historic Preservation",
+      "summary": "In Seattle's landmark and special review districts, a district board must approve new construction, exterior changes and some changes of use before permits.",
+      "amount": "Review requirement",
+      "eligibility": "Applies to sites in a landmark or special review district.",
+      "deadline": "Before permits",
+      "url": "https://www.seattle.gov/neighborhoods/historic-preservation/historic-districts",
+      "area": {"any": [{"district": "historic"}, {"flag": "nr_listed"}], "outside_note": "The site isn't in a Seattle landmark or special review district."},
+      "project_rules": null,
+      "contact": "sea_don"
+    }
+  ],
+  "federal_facts": {
+    "home": {"location": "yes", "note": "Seattle receives HOME funds directly from HUD; the Office of Housing's rental NOFA includes them."},
+    "cdbg": {"location": "yes", "note": "Seattle is a CDBG entitlement community."}
+  },
+  "market": {
+    "as_of": "November 2026",
+    "cost_per_unit": {
+      "value": 550000,
+      "note": "WSHFC's 2026 total development cost limits for Seattle are $507,423 for a 1-bedroom and $602,459 for a 2-bedroom; real projects must stay under them. A rough starting point; use your budget.",
+      "url": "https://wshfc.org/sites/default/files/2026-08/1a_TDClimitSchedule_update26.pdf",
+      "evidence": "estimate"
+    },
+    "rent": {
+      "value": 2075,
+      "note": "HUD FY2026 for the Seattle-Bellevue HUD Metro FMR Area: 60% AMI income limit is $88,800 for 3 people, so the 2-bedroom maximum rent is about $2,220 a month, less about $140 for utilities.",
+      "url": "https://www.huduser.gov/datasets/il/il2026/summary-mtsp?year=2026&reporttype_mtsp=hmfa&states=53&counties=5303399999&hmfa=METRO42660MM7600",
+      "evidence": "published"
+    },
+    "lihtc_price": {
+      "value": 0.83,
+      "note": "2026 national LIHTC pricing: Novogradac Q1 2026 medians $0.80-$0.89; mid-2026 survey average 82.7 cents.",
+      "url": "https://www.bisnow.com/national/news/affordable-housing/affordable-housing-gaps-funding-lihtc-134169",
+      "evidence": "published"
+    },
+    "lihtc9_cap": {
+      "value": 2733148,
+      "note": "WSHFC's 2027 maximum annual credit per project is $2,733,148 (10% of the state's annual authority).",
+      "url": "https://wshfc.org/sites/default/files/2026-11/5c_2027CreditApplicantLimits.pdf",
+      "evidence": "published"
+    }
+  },
+  "agencies": {
+    "wshfc": {"name": "Washington State Housing Finance Commission", "phone": "(206) 464-7139", "url": "https://wshfc.org/multifamily-development/9-housing-credit"},
+    "wa_commerce": {"name": "Washington State Department of Commerce, Multifamily Housing Unit", "url": "https://www.commerce.wa.gov/multifamily-rental-housing/multifamily-funding/"},
+    "wa_dahp": {"name": "Washington Department of Archaeology and Historic Preservation", "phone": "(360) 586-3065", "url": "https://dahp.wa.gov/"},
+    "kc_dchs": {"name": "King County Housing Finance Program", "url": "https://kingcounty.gov/en/dept/dchs/human-social-services/housing-homeless-services/funding-opportunities/housing-finance"},
+    "sea_oh": {"name": "Seattle Office of Housing", "phone": "(206) 684-0721", "url": "https://seattle.gov/housing/funding-opportunities"},
+    "sea_mfte": {"name": "Seattle Office of Housing, MFTE program", "phone": "(206) 386-1366", "email": "OFH_MFTE@seattle.gov", "url": "https://seattle.gov/housing/housing-developers/multifamily-tax-exemption/mfte-program-7"},
+    "sea_sdci": {"name": "Seattle Department of Construction and Inspections", "url": "https://www.seattle.gov/sdci/codes/codes-we-enforce-(a-z)/mandatory-housing-affordability-(mha)-program"},
+    "sea_don": {"name": "Seattle Department of Neighborhoods, Historic Preservation", "url": "https://www.seattle.gov/neighborhoods/historic-preservation/historic-districts"},
+    "cdfi": {"name": "CDFI Fund Help Desk (U.S. Treasury)", "phone": "(202) 653-0421", "email": "cdfihelp@cdfi.treas.gov", "url": "https://www.cdfifund.gov/contact"},
+    "hud_mf": {"name": "HUD Office of Multifamily Housing", "phone": "(202) 708-1112", "url": "https://www.hud.gov/program_offices/housing/mfh/progdesc/rentcoophsg221d3n4"},
+    "fhlb": {"name": "FHLBank Des Moines (serves Washington)", "phone": "(800) 544-3452", "url": "https://www.fhlbdm.com/"}
+  },
+  "federal_contacts": {"lihtc9": "wshfc", "lihtc4": "wshfc", "htf": "wa_commerce", "s811": "wa_commerce", "home": "sea_oh", "cdbg": "sea_oh", "nmtc": "cdfi", "cmf": "cdfi", "htc": "wa_dahp", "fha221d4": "hud_mf", "s202": "hud_mf", "fhlb_ahp": "fhlb"}
+}

@@ -1,0 +1,298 @@
+{
+  "id": "san_diego",
+  "name": "San Diego, CA",
+  "state_name": "California",
+  "place_geoid": "0666000",
+  "last_reviewed": "2026-11-30",
+  "local_context": "San Diego projects usually pair California tax credits (federal 9% or 4% plus state credits, through TCAC and CDLAC) with City gap money from the Bridge to Home program and the San Diego Housing Commission. Zoning tools do a lot of the work: Complete Communities Housing Solutions lets projects near transit build to a floor-area allowance instead of a unit count, state density bonus law adds more, and the City expedites permits for 100% affordable housing. Projects of 10 or more units (5 in the Coastal Overlay Zone) owe the inclusionary requirement.",
+  "districts": {
+    "housing_solutions": {
+      "label": "Housing Solutions area",
+      "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Planning/MapServer/7",
+      "field": "ALLOWANCE",
+      "buffer_m": 25,
+      "display": "a Complete Communities Housing Solutions area ({name})",
+      "about": {
+        "title": "Complete Communities: Housing Solutions area",
+        "text": "An area near high-frequency transit where the City's optional Housing Solutions program applies. Each area has a floor-area-ratio tier; the parcel nearest the site is shown, so confirm on the City's map.",
+        "meaning": "A project here can build to the tier's floor-area allowance instead of a unit limit if it sets aside affordable units (15% at 50% AMI, 10% at 60% AMI and 15% at 120% AMI for rentals) and pays into neighborhood amenities. These reviews are expedited to 30 days.",
+        "url": "https://www.sandiego.gov/complete-communities/housing-solutions"
+      }
+    },
+    "historic": {
+      "label": "historic district",
+      "url": "https://webmaps.sandiego.gov/arcgis/rest/services/Planning/Historic_Preservation_Resources/MapServer/2",
+      "field": "NAME",
+      "display": "the {name} historic district",
+      "about": {
+        "title": "San Diego historic district",
+        "text": "A district designated by the City's Historical Resources Board; some are also on the State and National Registers. Contributing buildings and new construction get historic review.",
+        "meaning": "Plan for historic review. A contributing building in a National Register district can qualify for the 20% federal historic credit.",
+        "url": "https://www.sandiego.gov/planning/programs/historical"
+      }
+    },
+    "neighborhood": {
+      "label": "community planning area",
+      "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/Planning/MapServer/2",
+      "field": "CPNAME",
+      "display": "the {name} community planning area"
+    }
+  },
+  "national_register_districts": [{"district": "historic", "name_contains": ["National"]}],
+  "programs": [
+    {
+      "id": "ca_tcac_lihtc",
+      "name": "California 9% and 4% LIHTC (TCAC and CDLAC)",
+      "level": "state",
+      "type": "Tax credit",
+      "agency": "California Tax Credit Allocation Committee (TCAC); bonds through CDLAC",
+      "summary": "TCAC awards competitive 9% credits in two rounds a year under its 2026 regulations, and 4% credits go to projects that win tax-exempt bond allocations from the California Debt Limit Allocation Committee. California's 2026 federal ceiling is about $136.6 million, 12% higher than 2025. TCAC underwriting requires debt coverage of at least 1.15 and a 15-year pro forma with income growing 2.5% and expenses 3.5% a year.",
+      "amount": "Up to $2,800,000 a year of 9% federal credits per project",
+      "eligibility": "Rental housing meeting a federal set-aside; scored under the TCAC regulations, with geographic apportionments and set-asides.",
+      "limits": "No project may receive more than $2,800,000 in annual federal 9% credits in a funding round (2026 TCAC Regulations, Section 10325(f)(9)(C)).",
+      "deadline": "Two 9% rounds a year; 4% with CDLAC bond rounds",
+      "url": "https://www.treasurer.ca.gov/ctcac/2026/application",
+      "references": [{"title": "2026 CTCAC Regulations", "url": "https://www.treasurer.ca.gov/sites/default/files/ctcac/2026_CTCAC_Regulations.pdf"}],
+      "area": null,
+      "project_rules": [
+        {"field": "tenure", "is": "rental", "fail": "Housing tax credits fund rental housing only."},
+        {"field": "ami", "max": 60, "fail": "LIHTC units must be restricted to 60% AMI or below (or average 60% under income averaging)."}
+      ],
+      "contact": "tcac"
+    },
+    {
+      "id": "ca_state_lihtc",
+      "name": "California State Low-Income Housing Tax Credit",
+      "level": "state",
+      "type": "Tax credit",
+      "agency": "California Tax Credit Allocation Committee (TCAC)",
+      "summary": "California's own housing tax credit, awarded with federal credits. Projects that don't take the federal 130% basis boost can request state credits, and some projects in a QCT or DDA can request both. Nonprofit applicants can elect to sell ('certificate') the state credit.",
+      "amount": "Set by TCAC's state credit rules and the project's basis",
+      "eligibility": "Rental projects receiving federal credits through TCAC; see the 2026 regulations for which projects may request state credits.",
+      "deadline": "With the federal credit application",
+      "url": "https://www.treasurer.ca.gov/sites/default/files/ctcac/2026_CTCAC_Regulations.pdf",
+      "area": null,
+      "best_status": "check",
+      "project_rules": [
+        {"field": "tenure", "is": "rental", "fail": "The state credit funds rental housing only."},
+        {"field": "ami", "max": 60, "fail": "State credits go with federal LIHTC units at 60% AMI or below."}
+      ],
+      "contact": "tcac"
+    },
+    {
+      "id": "ca_hcd_supernofa",
+      "name": "HCD Multifamily Finance Super NOFA (MHP and related programs)",
+      "level": "state",
+      "type": "Gap loan",
+      "agency": "California Department of Housing and Community Development (HCD)",
+      "summary": "HCD's combined funding notice for its Multifamily Housing Program and related programs. The 2026 MHP Gap Funding round (deadline June 5, 2026) was limited to projects that already hold an HCD award and need only MHP money plus bonds and 4% credits.",
+      "amount": "Project-specific deferred loans",
+      "eligibility": "Affordable rental housing meeting each program's income and use rules.",
+      "deadline": "Check HCD's Super NOFA timeline",
+      "url": "https://www.hcd.ca.gov/grants-and-funding/supernofa",
+      "area": null,
+      "funding": {"status": "limited", "note": "The 2026 round closed June 5, 2026 and was open only to projects with an earlier HCD award."},
+      "project_rules": [
+        {"field": "tenure", "is": "rental", "fail": "This program funds rental housing only."},
+        {"field": "ami", "max": 80, "fail": "HCD multifamily programs serve lower-income households."}
+      ],
+      "contact": "ca_hcd"
+    },
+    {
+      "id": "ca_welfare_exemption",
+      "name": "Welfare exemption from property tax (low-income housing)",
+      "level": "state",
+      "type": "Tax exemption",
+      "agency": "California State Board of Equalization and the County Assessor",
+      "summary": "Rental housing owned and operated by qualifying nonprofits (including partnerships with a nonprofit managing general partner) can be exempt from property tax on the income-restricted units (Revenue and Taxation Code 214(g)). Lower taxes raise net income and the loan a project can support.",
+      "amount": "Property tax exemption on restricted units",
+      "eligibility": "Owner must hold a Board of Equalization organizational clearance certificate and file with the County Assessor; units must be restricted to lower-income households.",
+      "deadline": "Annual filing with the Assessor",
+      "url": "https://www.boe.ca.gov/proptaxes/welfareexemption.htm",
+      "area": null,
+      "project_rules": [
+        {"field": "tenure", "is": "rental", "fail": "The exemption is for rental housing."},
+        {"field": "owner", "is": "nonprofit", "fail": "The owner (or managing general partner) must be a qualifying nonprofit."},
+        {"field": "ami", "max": 80, "fail": "Only lower-income (80% AMI or below) units are exempt."}
+      ],
+      "contact": "ca_boe"
+    },
+    {
+      "id": "sdc_ihtf",
+      "name": "San Diego County affordable housing NOFA (Innovative Housing Trust Fund and HOME)",
+      "level": "county",
+      "type": "Gap loan",
+      "agency": "County of San Diego Housing and Community Development Services",
+      "summary": "The County's capital funding notices (NOFA 2026-03 covers Innovative Housing Trust Fund and HOME money; NOFA 2026-01 covers acquisition and rehabilitation) fund acquisition, construction and rehabilitation of multifamily affordable housing.",
+      "amount": "Project-specific",
+      "eligibility": "Check each NOFA for which jurisdictions and income levels qualify; County HOME money generally serves the County's own HOME area, not the City of San Diego.",
+      "deadline": "Per NOFA",
+      "url": "https://www.sandiegocounty.gov/content/sdc/sdhcd/community-development/di-nofa.html",
+      "area": null,
+      "best_status": "check",
+      "project_rules": [
+        {"field": "ami", "max": 80, "fail": "County affordable housing funds serve lower-income households."}
+      ],
+      "contact": "sd_county_hcds"
+    },
+    {
+      "id": "sd_bridge_to_home",
+      "name": "Bridge to Home gap financing",
+      "level": "city",
+      "type": "Gap loan",
+      "agency": "City of San Diego Economic Development Department",
+      "summary": "The City's main gap-financing program for affordable housing, launched in 2021. Round 8 opened August 31, 2026 with $15 million ($10 million of Low and Moderate Income Housing Asset Funds and $5 million of Permanent Local Housing Allocation funds). Developers must first qualify through the City's affordable housing developer RFQ.",
+      "amount": "$15 million in Round 8; past rounds awarded about $14-32 million each",
+      "eligibility": "Affordable housing development or preservation in the City of San Diego by an RFQ-qualified developer (or a new and emerging partner).",
+      "deadline": "Round 8 applications were due October 19, 2026",
+      "url": "https://www.sandiego.gov/economic-development/bridge-to-home",
+      "area": null,
+      "funding": {"status": "closed", "note": "Round 8 closed October 19, 2026; watch for the next round."},
+      "project_rules": [
+        {"field": "ami", "max": 80, "fail": "Bridge to Home funds affordable housing for lower-income households."}
+      ],
+      "contact": "sd_econ"
+    },
+    {
+      "id": "sdhc_funding",
+      "name": "San Diego Housing Commission development financing",
+      "level": "city",
+      "type": "Gap loan",
+      "agency": "San Diego Housing Commission (SDHC)",
+      "summary": "SDHC lends to affordable rental developments in the City of San Diego through its notices of funding availability and administers City funds such as the Affordable Housing Fund. In fiscal 2026, four SDHC-supported developments with 251 affordable homes closed financing.",
+      "amount": "Project-specific loans",
+      "eligibility": "Rental developments within the City of San Diego meeting the notice's income and timing rules.",
+      "deadline": "Per notice; check SDHC's available funding page",
+      "url": "https://www.sdhc.org/doing-business-with-us/developers/available-funding/",
+      "area": null,
+      "best_status": "check",
+      "project_rules": [
+        {"field": "tenure", "is": "rental", "fail": "SDHC development loans fund rental housing."},
+        {"field": "ami", "max": 80, "fail": "SDHC financing is for affordable housing."}
+      ],
+      "contact": "sdhc"
+    },
+    {
+      "id": "sd_inclusionary",
+      "name": "Inclusionary Affordable Housing requirement",
+      "level": "city",
+      "type": "Requirement",
+      "kind": "requirement",
+      "agency": "City of San Diego Development Services",
+      "summary": "New residential development of 10 or more homes (5 or more in the Coastal Overlay Zone) must set aside 10% of its units as affordable (rentals restricted at 60% AMI or below for 55 years) or pay an in-lieu fee per square foot of market-rate floor area. A comprehensive update is planned for 2027.",
+      "amount": "Requirement, not funding",
+      "eligibility": "Applies to new residential development and condominium conversions of two or more units. 100% affordable projects already exceed it.",
+      "deadline": "At permit",
+      "url": "https://www.sandiego.gov/development-services/forms-publications/information-bulletins/532",
+      "area": null,
+      "project_rules": [
+        {"field": "construction", "is": "new", "fail": "Only applies to new residential development."},
+        {"field": "units", "min": 10, "fail": "Applies to 10 or more units; in the Coastal Overlay Zone (not mapped here) the threshold is 5 units."}
+      ],
+      "contact": "sd_dsd"
+    },
+    {
+      "id": "sd_cchs",
+      "name": "Complete Communities: Housing Solutions",
+      "level": "neighborhood",
+      "type": "Zoning incentive",
+      "agency": "City of San Diego Planning Department",
+      "summary": "An optional program near transit: projects build to a floor-area allowance instead of a unit count in exchange for affordable units and a neighborhood amenity contribution. Under a January 2024 executive order, these projects are reviewed within 30 days.",
+      "amount": "Floor-area bonus and faster review",
+      "eligibility": "Rental projects set aside 15% of units at 50% AMI, 10% at 60% AMI and 15% at 120% AMI (Information Bulletin 411), in a Housing Solutions area.",
+      "deadline": "Through permit review",
+      "url": "https://www.sandiego.gov/complete-communities/housing-solutions",
+      "references": [{"title": "Information Bulletin 411: Complete Communities Housing Solutions", "url": "https://www.sandiego.gov/development-services/forms-publications/information-bulletin/411"}],
+      "area": {"district": "housing_solutions", "outside_note": "The site isn't in a Housing Solutions area on the City's map."},
+      "project_rules": [
+        {"field": "construction", "is": "new", "fail": "Housing Solutions is for new development."}
+      ],
+      "contact": "sd_dsd"
+    },
+    {
+      "id": "sd_historic_review",
+      "name": "Historical Resources Board review",
+      "level": "neighborhood",
+      "type": "Requirement",
+      "kind": "requirement",
+      "agency": "City of San Diego Planning Department, Historic Preservation",
+      "summary": "In a designated historic district, new construction and changes to contributing buildings are reviewed under the City's historical resources regulations.",
+      "amount": "Review requirement",
+      "eligibility": "Applies to sites in a designated historic district or with a designated resource.",
+      "deadline": "Before permits",
+      "url": "https://www.sandiego.gov/planning/programs/historical",
+      "area": {"any": [{"district": "historic"}, {"flag": "nr_listed"}], "outside_note": "The site isn't in a designated historic district on the City's map."},
+      "project_rules": null,
+      "contact": "sd_dsd"
+    }
+  ],
+  "federal_facts": {
+    "home": {"location": "yes", "note": "The City of San Diego receives HOME funds directly from HUD; recent rounds of the City's Bridge to Home program have included HOME money."},
+    "cdbg": {"location": "yes", "note": "The City of San Diego is a CDBG entitlement community, administered by its Economic Development Department."}
+  },
+  "market": {
+    "as_of": "November 2026",
+    "cost_per_unit": {
+      "value": 600000,
+      "note": "TCAC's 2026 threshold basis limits for San Diego County are $452,302 for a 1-bedroom and $545,600 for a 2-bedroom (before allowed increases); total costs run higher once land and non-basis costs are added. A rough starting point; use your budget.",
+      "url": "https://www.treasurer.ca.gov/sites/default/files/2026-03/Threshold-Basis-Limits-Memo-2026_0.pdf",
+      "evidence": "estimate"
+    },
+    "rent": {
+      "value": 2225,
+      "note": "HUD FY2026 for the San Diego-Chula Vista-Carlsbad MSA: 60% AMI income limit is $94,500 for 3 people, so the 2-bedroom maximum rent is about $2,362 a month, less about $140 for utilities.",
+      "url": "https://www.huduser.gov/datasets/il/il2026/summary-mtsp?year=2026&reporttype_mtsp=hmfa&states=06&counties=0607399999&hmfa=METRO41740M41740",
+      "evidence": "published"
+    },
+    "opex": {
+      "value": 6700,
+      "note": "TCAC's draft 2027 minimum operating expense for large-family elevator projects in San Diego County (October 30, 2026 memo); actual budgets are often higher.",
+      "url": "https://treasurer.ca.gov/sites/default/files/ctcac/2027_Operating_Expense_Minimum_10-30-26.pdf",
+      "evidence": "published"
+    },
+    "dscr": {
+      "value": 1.15,
+      "note": "TCAC requires an initial debt coverage ratio of at least 1.15 (2026 Regulations, Section 10327(g)(6)).",
+      "url": "https://www.treasurer.ca.gov/sites/default/files/ctcac/2026_CTCAC_Regulations.pdf",
+      "evidence": "published"
+    },
+    "rent_growth": {
+      "value": 2.5,
+      "note": "TCAC's 15-year pro forma uses 2.5% yearly growth in gross income (2026 Regulations, Section 10327(g)(1)).",
+      "url": "https://www.treasurer.ca.gov/sites/default/files/ctcac/2026_CTCAC_Regulations.pdf",
+      "evidence": "published"
+    },
+    "expense_growth": {
+      "value": 3.5,
+      "note": "TCAC's 15-year pro forma uses 3.5% yearly growth in operating expenses (2026 Regulations, Section 10327(g)(1)).",
+      "url": "https://www.treasurer.ca.gov/sites/default/files/ctcac/2026_CTCAC_Regulations.pdf",
+      "evidence": "published"
+    },
+    "lihtc_price": {
+      "value": 0.83,
+      "note": "2026 national LIHTC pricing: Novogradac Q1 2026 medians $0.80-$0.89; mid-2026 survey average 82.7 cents.",
+      "url": "https://www.bisnow.com/national/news/affordable-housing/affordable-housing-gaps-funding-lihtc-134169",
+      "evidence": "published"
+    },
+    "lihtc9_cap": {
+      "value": 2800000,
+      "note": "TCAC caps annual federal 9% credits at $2,800,000 per project per round (2026 Regulations, Section 10325(f)(9)(C)).",
+      "url": "https://www.treasurer.ca.gov/sites/default/files/ctcac/2026_CTCAC_Regulations.pdf",
+      "evidence": "published"
+    }
+  },
+  "agencies": {
+    "tcac": {"name": "California Tax Credit Allocation Committee", "phone": "(916) 654-6340", "url": "https://www.treasurer.ca.gov/ctcac/2026/application"},
+    "ca_hcd": {"name": "California Department of Housing and Community Development, Multifamily Finance", "email": "SuperNOFA@hcd.ca.gov", "url": "https://www.hcd.ca.gov/grants-and-funding/supernofa"},
+    "ca_boe": {"name": "California State Board of Equalization, Welfare Exemption", "url": "https://www.boe.ca.gov/proptaxes/welfareexemption.htm"},
+    "ca_ohp": {"name": "California Office of Historic Preservation", "phone": "(916) 445-7000", "url": "https://ohp.parks.ca.gov/?page_id=1069"},
+    "sd_county_hcds": {"name": "County of San Diego Housing and Community Development Services", "url": "https://www.sandiegocounty.gov/content/sdc/sdhcd/community-development/di-nofa.html"},
+    "sd_econ": {"name": "City of San Diego Economic Development Department", "phone": "(619) 236-6700", "email": "CDBG@sandiego.gov", "url": "https://www.sandiego.gov/economic-development/bridge-to-home"},
+    "sdhc": {"name": "San Diego Housing Commission", "url": "https://www.sdhc.org/doing-business-with-us/developers/available-funding/"},
+    "sd_dsd": {"name": "City of San Diego Development Services", "phone": "(619) 446-5000", "url": "https://www.sandiego.gov/development-services"},
+    "cdfi": {"name": "CDFI Fund Help Desk (U.S. Treasury)", "phone": "(202) 653-0421", "email": "cdfihelp@cdfi.treas.gov", "url": "https://www.cdfifund.gov/contact"},
+    "hud_mf": {"name": "HUD Office of Multifamily Housing", "phone": "(202) 708-1112", "url": "https://www.hud.gov/program_offices/housing/mfh/progdesc/rentcoophsg221d3n4"},
+    "fhlb": {"name": "FHLBank San Francisco (serves California)", "url": "https://www.fhlbsf.com/"}
+  },
+  "federal_contacts": {"lihtc9": "tcac", "lihtc4": "tcac", "htf": "ca_hcd", "s811": "ca_hcd", "home": "sd_econ", "cdbg": "sd_econ", "nmtc": "cdfi", "cmf": "cdfi", "htc": "ca_ohp", "fha221d4": "hud_mf", "s202": "hud_mf", "fhlb_ahp": "fhlb"}
+}

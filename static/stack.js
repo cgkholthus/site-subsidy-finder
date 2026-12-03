@@ -213,6 +213,20 @@ const ENTERED_SOURCES = [
   { id: "or_lift_rental", hint: "LIFT Rental award, if expected" },
   { id: "pdx_pcef", hint: "Clean energy grant, if expected" },
   { id: "cmf", hint: "Loan or grant from a local CDFI with Capital Magnet Fund money" },
+  { id: "ut_state_lihtc", hint: "Utah state housing credit equity, if awarded (up to $750,000 a year of credits)" },
+  { id: "ut_owhlf", hint: "Olene Walker loan, if expected (recent awards up to about $2,000,000)" },
+  { id: "pc_fee_waiver", hint: "Park City subsidy, if negotiated (up to 20% of project cost)" },
+  { id: "ca_state_lihtc", hint: "California state credit equity, if awarded" },
+  { id: "ca_hcd_supernofa", hint: "HCD Multifamily Housing Program loan, if awarded" },
+  { id: "sdc_ihtf", hint: "County of San Diego trust fund or HOME award, if expected" },
+  { id: "sd_bridge_to_home", hint: "Bridge to Home gap loan, if expected" },
+  { id: "sdhc_funding", hint: "San Diego Housing Commission loan, if expected" },
+  { id: "wa_htf", hint: "Washington Housing Trust Fund award, if expected" },
+  { id: "kc_hfp", hint: "King County award, if expected (2026 round was limited)" },
+  { id: "sea_oh_nofa", hint: "Seattle Office of Housing award (Housing Levy, JumpStart, HOME), if expected" },
+  { id: "ne_ahtc", hint: "Nebraska AHTC equity, if awarded (state credit up to the 9% federal amount, over 6 years)" },
+  { id: "ne_nahtf", hint: "Nebraska Affordable Housing Trust Fund award, if expected" },
+  { id: "york_tif", hint: "York TIF proceeds, if approved" },
 ];
 
 // Programs that improve the budget in other ways; listed, not counted as sources.
@@ -231,6 +245,11 @@ const ALSO_HELPS = {
   s811: "Rental assistance for units set aside for people with disabilities.",
   promise: "Preference points on federal grant competitions.",
   pdx_tif: "District TIF money for affordable housing flows through Housing Bureau awards (enter it on that line).",
+  ca_welfare_exemption: "A property tax exemption raises net income and the loan the project can support.",
+  wa_nonprofit_exemption: "A property tax exemption raises net income and the loan the project can support.",
+  sea_mfte: "A property tax exemption raises net income and the loan the project can support.",
+  pc_ampd: "More homes on the same land lowers land cost per unit (enter your cost per unit above).",
+  sd_cchs: "More floor area on the same land lowers land cost per unit (enter your cost per unit above).",
 };
 
 // ---------- calculations ----------
@@ -241,6 +260,8 @@ function loanConstant(ratePct, years) {
   if (r === 0) return 12 / n;
   return (r / (1 - Math.pow(1 + r, -n))) * 12;
 }
+
+const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
 function calcScenario(kind) {
   const v = state.values;
@@ -276,9 +297,12 @@ function calcScenario(kind) {
     add({ name: "Federal historic tax credit equity", amount: qre * 0.2 * v.fed_htc_price, programId: "htc",
           how: `Rehab costs ${usd(qre)} × 20% × $${v.fed_htc_price}` });
   }
-  if (qre > 0 && usable("la_historic_credit")) {
-    add({ name: "Louisiana historic tax credit equity", amount: qre * 0.25 * v.state_htc_price, programId: "la_historic_credit",
-          how: `Rehab costs ${usd(qre)} × 25% × $${v.state_htc_price}` });
+  // State historic credit, where the state has one (Louisiana, Utah for residential, Nebraska); the rate comes
+  // from the city file.
+  const stateHtc = state.lookup.city.state_historic_credit;
+  if (stateHtc && qre > 0 && usable(stateHtc.id)) {
+    add({ name: `${capitalize(stateHtc.name)} equity`, amount: qre * stateHtc.rate * v.state_htc_price,
+          programId: stateHtc.id, how: `Rehab costs ${usd(qre)} × ${stateHtc.rate_text} × $${v.state_htc_price}` });
   }
 
   // NMTC on the commercial part only.
@@ -380,7 +404,7 @@ const SOURCE_GROUPS = [
 
 function sourceGroup(row) {
   if (row.programId === "lihtc9" || row.programId === "lihtc4") return "lihtc";
-  if (row.programId === "htc" || row.programId === "la_historic_credit") return "historic";
+  if (row.programId === "htc" || row.programId === (state.lookup.city.state_historic_credit || {}).id) return "historic";
   if (row.programId === "nmtc") return "nmtc";
   if (row.editable || row.own) return "grants";
   if (row.name.startsWith("Deferred")) return "fee";
@@ -535,7 +559,7 @@ function renderNotes(kinds) {
     notes.push("Housing tax credits aren't counted because they're ruled out by your project answers (they need rental units at 60% AMI or below).");
   }
   if (usable("nmtc") && v.commercial_cost > 0) notes.push("New Markets Tax Credits are counted only for the commercial or community space; they can't finance the tax-credit housing itself.");
-  if (usable("htc") || usable("la_historic_credit")) notes.push("Historic credits can be combined with housing credits. Claiming the federal historic credit lowers LIHTC eligible basis by the credit amount (IRC 50(c)), and this page subtracts it.");
+  if (usable("htc") || usable((state.lookup.city.state_historic_credit || {}).id)) notes.push("Historic credits can be combined with housing credits. Claiming the federal historic credit lowers LIHTC eligible basis by the credit amount (IRC 50(c)), and this page subtracts it.");
   {
     const housingCost = v.units * v.cost_per_unit;
     const acq = state.lookup.project.construction === "new" ? 0 : v.building_price;
@@ -736,7 +760,6 @@ const SCRATCH_PROGRAMS = {
   lihtc9: "9% Low-Income Housing Tax Credit (competitive)",
   lihtc4: "4% LIHTC with tax-exempt private activity bonds",
   htc: "Federal Historic Rehabilitation Tax Credit",
-  la_historic_credit: "Louisiana State Commercial Historic Rehabilitation Tax Credit",
 };
 
 // A stand-in for a site lookup, built from the scratch form, so the same math and pro forma work without an address.
@@ -745,20 +768,24 @@ function scratchLookup() {
   const market = state.markets.find((m) => m.id === f.market.value);
   // Historic credits need an existing building that produces income (rentals), so not for-sale homes.
   const rehab = f.construction.value === "rehab" && f.tenure.value === "rental";
-  const isNola = market && market.id === "new_orleans";
-  $("#la-htc-option").hidden = !isNola;
+  // The state historic credit checkbox shows only for markets whose state has one.
+  const stateHtc = (market && market.state_historic_credit) || null;
+  $("#state-htc-option").hidden = !stateHtc;
+  if (stateHtc) $("#state-htc-label").textContent = `${capitalize(stateHtc.name)} (${stateHtc.rate_text})`;
   for (const box of $("#historic-options").querySelectorAll("input")) box.disabled = !rehab;
   const chosen = Object.keys(SCRATCH_PROGRAMS).filter((id) => {
     if (!f[id].checked) return false;
-    if (id === "htc" || id === "la_historic_credit") return rehab && (id === "htc" || isNola);
+    if (id === "htc") return rehab;
     return true;
   });
+  const programs = chosen.map((id) => ({ id, name: SCRATCH_PROGRAMS[id], status: "eligible" }));
+  if (stateHtc && rehab && f.state_htc.checked) programs.push({ id: stateHtc.id, name: stateHtc.name, status: "eligible" });
   return {
     site: { matched_address: f.name.value.trim() || "Untitled project" },
-    city: { name: market ? market.name : "your market", market: market ? market.market : {} },
+    city: { name: market ? market.name : "your market", market: market ? market.market : {}, state_historic_credit: stateHtc },
     flags: { qct: f.boost.checked, dda: false },
     project: { tenure: f.tenure.value, construction: f.construction.value, commercial: f.commercial.value === "yes" },
-    programs: { federal: chosen.map((id) => ({ id, name: SCRATCH_PROGRAMS[id], status: "eligible" })) },
+    programs: { federal: programs },
   };
 }
 

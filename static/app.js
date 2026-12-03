@@ -171,7 +171,7 @@ function renderSuggestions() {
   if (!suggest.items.length) return closeSuggestions();
   list.innerHTML = suggest.items
     .map((text, i) => `<li role="option" id="sugg-${i}" aria-selected="${i === suggest.active}" data-i="${i}">${esc(text)}</li>`)
-    .join("") + `<li class="note" aria-hidden="true">Official address records for New Orleans and Portland</li>`;
+    .join("") + `<li class="note" aria-hidden="true">Official address records from each city or state</li>`;
   list.hidden = false;
   $("#address").setAttribute("aria-expanded", "true");
   $("#address").setAttribute("aria-activedescendant", suggest.active >= 0 ? `sugg-${suggest.active}` : "");

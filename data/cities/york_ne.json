@@ -1,0 +1,286 @@
+{
+  "id": "york_ne",
+  "name": "York, NE",
+  "state_name": "Nebraska",
+  "place_geoid": "3154045",
+  "last_reviewed": "2026-11-30",
+  "local_context": "York is a small city on I-80 in rural Nebraska. Affordable rental projects here usually rely on NIFA's 9% tax credits, which come with a matching Nebraska state credit (AHTC), plus the Nebraska Affordable Housing Trust Fund and state HOME money. Workforce (market-rate or moderate-income) housing can use the Rural Workforce Housing Fund and city tax increment financing under York's workforce housing incentive plan. The city has no published district maps, so this tool can't show local zones for York.",
+  "state_historic_credit": {
+    "id": "ne_historic_credit",
+    "name": "Nebraska historic credit",
+    "rate": 0.2,
+    "rate_text": "20%"
+  },
+  "districts": {},
+  "national_register_districts": [],
+  "programs": [
+    {
+      "id": "ne_nifa_lihtc",
+      "name": "NIFA 9% and 4% LIHTC",
+      "level": "state",
+      "type": "Tax credit",
+      "agency": "Nebraska Investment Finance Authority (NIFA)",
+      "summary": "NIFA awards federal housing tax credits under its 2026-2027-2028 Qualified Allocation Plan: 9% credits in a yearly competitive cycle (and, normally, through the CRANE program), and 4% credits with tax-exempt bonds. Every 9% award also receives the Nebraska Affordable Housing Tax Credit. NIFA caps developer, contractor and consultant fees in basis at 24%.",
+      "amount": "Up to 20% of Nebraska's annual 9% credit authority per development",
+      "eligibility": "Rental housing meeting a federal set-aside and NIFA's threshold and scoring criteria.",
+      "limits": "No development, and no developer or related party, may receive more than 20% of Nebraska's annual 9% authority in a year (2026/2027/2028 9% Allocation Plan, Section 9.1).",
+      "deadline": "Yearly 9% cycle; 4% with bonds",
+      "url": "https://www.nifa.org/developers-property-managers/lihtc-apply",
+      "references": [
+        {
+          "title": "NIFA 2026/2027/2028 Housing Credit Allocation Plan for 9% LIHTC/AHTC",
+          "url": "https://www.nifa.org/developers-property-managers/forms-docs"
+        }
+      ],
+      "area": null,
+      "project_rules": [
+        {
+          "field": "tenure",
+          "is": "rental",
+          "fail": "Housing tax credits fund rental housing only."
+        },
+        {
+          "field": "ami",
+          "max": 60,
+          "fail": "LIHTC units must be restricted to 60% AMI or below (or average 60% under income averaging)."
+        }
+      ],
+      "contact": "nifa"
+    },
+    {
+      "id": "ne_ahtc",
+      "name": "Nebraska Affordable Housing Tax Credit (AHTC)",
+      "level": "state",
+      "type": "Tax credit",
+      "agency": "Nebraska Investment Finance Authority (NIFA)",
+      "summary": "A Nebraska state credit awarded with every 9% LIHTC allocation, up to 100% of the 9% federal amount, claimed over 6 years instead of 10. NIFA limits the combined federal and state credits to what the project needs to be feasible.",
+      "amount": "Up to the 9% federal credit amount, each year for 6 years",
+      "eligibility": "Only for developments that receive 9% (or CRANE) federal credits from NIFA.",
+      "deadline": "With the 9% application",
+      "url": "https://www.nifa.org/developers-property-managers/lihtc-apply",
+      "area": null,
+      "best_status": "check",
+      "project_rules": [
+        {
+          "field": "tenure",
+          "is": "rental",
+          "fail": "The AHTC goes with rental tax credit projects."
+        },
+        {
+          "field": "ami",
+          "max": 60,
+          "fail": "The AHTC goes with LIHTC units at 60% AMI or below."
+        }
+      ],
+      "contact": "nifa"
+    },
+    {
+      "id": "ne_crane",
+      "name": "NIFA CRANE program",
+      "level": "state",
+      "type": "Tax credit set-aside",
+      "agency": "Nebraska Investment Finance Authority (NIFA)",
+      "summary": "CRANE (Collaborative Resources Allocation for Nebraska) is a NIFA set-aside that pairs 9% credits with other state resources for strategic projects outside the regular competitive cycle.",
+      "amount": "Project-specific",
+      "eligibility": "Projects developed with NIFA and partner agencies under the CRANE guidelines.",
+      "deadline": "Paused",
+      "url": "https://www.nifa.org/developers-property-managers/lihtc-apply",
+      "area": null,
+      "funding": {
+        "status": "paused",
+        "note": "NIFA paused new CRANE entries on January 8, 2026 until further notice."
+      },
+      "project_rules": [
+        {
+          "field": "tenure",
+          "is": "rental",
+          "fail": "CRANE allocates rental housing tax credits."
+        }
+      ],
+      "contact": "nifa"
+    },
+    {
+      "id": "ne_nahtf",
+      "name": "Nebraska Affordable Housing Trust Fund (NAHTF)",
+      "level": "state",
+      "type": "Grant / loan",
+      "agency": "Nebraska Department of Economic Development (DED)",
+      "summary": "State money from part of Nebraska's documentary stamp tax, awarded each year under DED's allocation plan (the 2026 plan covers July 1, 2026 to June 30, 2027) for new affordable rental and owner units, rehabilitation and related uses. DED awarded $10.18 million in the 2025 cycle.",
+      "amount": "Project-specific awards",
+      "eligibility": "Affordable housing for low- and moderate-income households under the NAHTF Qualified Allocation Plan and application guidelines.",
+      "deadline": "Yearly application cycle",
+      "url": "https://opportunity.nebraska.gov/programs/housing/nahtf/",
+      "area": null,
+      "project_rules": [
+        {
+          "field": "ami",
+          "max": 120,
+          "fail": "NAHTF serves low- and moderate-income households."
+        }
+      ],
+      "contact": "ne_ded"
+    },
+    {
+      "id": "ne_rwhf",
+      "name": "Rural Workforce Housing Fund (RWHF)",
+      "level": "state",
+      "type": "Grant (to local nonprofit funds)",
+      "agency": "Nebraska Department of Economic Development (DED)",
+      "summary": "Matching grants to nonprofit development organizations that run local workforce housing investment funds in counties under 100,000 people (York County qualifies). The local fund then invests in workforce housing projects. York received RWHF money in 2018 for a local revolving loan fund, and York Creekside Apartments used RWHF financing.",
+      "amount": "Grants to local funds; at least 25% local match (2024 program)",
+      "eligibility": "Workforce housing that doesn't use LIHTC, HOME, CDBG, the National Housing Trust Fund or NAHTF money restricting incomes below 100% AMI. Projects work through an approved local nonprofit fund.",
+      "deadline": "The most recent round (2024 program year) closed January 15, 2025",
+      "url": "https://opportunity.nebraska.gov/programs/housing/rwhf/",
+      "area": null,
+      "funding": {
+        "status": "limited",
+        "note": "No 2026 application round was found; ask DED or York's local workforce housing fund."
+      },
+      "project_rules": [
+        {
+          "field": "ami",
+          "min": 120,
+          "fail": "RWHF can't be combined with funding that restricts incomes below 100% AMI, such as tax credits or HOME."
+        }
+      ],
+      "contact": "ne_ded"
+    },
+    {
+      "id": "ne_historic_credit",
+      "name": "Nebraska Historic Tax Credit (NHTC)",
+      "level": "state",
+      "type": "Tax credit",
+      "agency": "History Nebraska and the Nebraska Department of Revenue",
+      "summary": "A state credit for rehabilitating historically significant buildings, jointly run by History Nebraska and the Department of Revenue. The Department of Revenue describes it as 20% of eligible expenditures, capped at $2 million per project; History Nebraska's 2025 update describes higher rates (up to 25% or 30% depending on the county), so confirm the current rate.",
+      "amount": "20% of eligible expenditures (possibly more; confirm), up to $2,000,000 per project",
+      "eligibility": "Individually listed on the National Register, or contributing to a National Register district; improvements of at least $25,000; apply to History Nebraska before work starts.",
+      "deadline": "Apply before starting work",
+      "url": "https://revenue.nebraska.gov/incentives/historic-tax-credit/general-information",
+      "references": [
+        {
+          "title": "History Nebraska: Nebraska Historic Tax Credit",
+          "url": "https://history.nebraska.gov/hp_section/nebraska-historic-tax-credit-nhtc/"
+        }
+      ],
+      "area": {
+        "flag": "nr_listed",
+        "outside_status": "check",
+        "outside_note": "The building would need to be individually listed on the National Register or contribute to a listed district."
+      },
+      "project_rules": [
+        {
+          "field": "construction",
+          "is": "rehab",
+          "fail": "Only applies to rehabilitating an existing historic building."
+        }
+      ],
+      "contact": "history_ne"
+    },
+    {
+      "id": "york_tif",
+      "name": "York tax increment financing and workforce housing incentive plan",
+      "level": "city",
+      "type": "TIF",
+      "agency": "City of York",
+      "summary": "York uses tax increment financing (TIF) under Nebraska's Community Development Law as gap financing in its designated TIF areas, including an expedited application for smaller projects. York's Workforce Housing Incentive Plan applies to all designated areas, which lets the city use TIF for workforce housing after a recent housing study and a public hearing.",
+      "amount": "Project-specific (based on the project's added property taxes)",
+      "eligibility": "The site must be in one of York's approved TIF designation areas (see the city's map PDF) and the project must meet the redevelopment plan.",
+      "deadline": "Apply to the City",
+      "url": "https://cityofyork.ne.gov/experience-york/economic-development/tax-increment-financing/",
+      "area": null,
+      "best_status": "check",
+      "project_rules": null,
+      "contact": "york_city"
+    }
+  ],
+  "federal_facts": {
+    "home": {
+      "location": "yes",
+      "note": "York isn't a HOME participating jurisdiction; Nebraska's state HOME program, run by the Department of Economic Development, covers it."
+    },
+    "cdbg": {
+      "location": "yes",
+      "note": "York isn't a CDBG entitlement city; it can apply through Nebraska's state CDBG program at the Department of Economic Development."
+    },
+    "usda515": {
+      "location": "maybe",
+      "note": "The Census counts York as a small urban area, but USDA's rural definition generally covers towns of up to 35,000 people outside large metro areas, so York may be USDA-eligible. Confirm the site on USDA's eligibility map."
+    }
+  },
+  "market": {
+    "as_of": "November 2026",
+    "cost_per_unit": {
+      "value": 295000,
+      "note": "Rural Nebraska 2027 9% applications: Marketside Villas in Columbus ($298,652/unit), Prairie Run in McCook ($297,120) and Archway Villas in Kearney ($268,472), from NIFA's 2027 application list (estimated costs).",
+      "url": "https://www-nifa-org-files.s3.amazonaws.com/df11-37408177-2027_Application_List_7.23.26.pdf",
+      "evidence": "published"
+    },
+    "rent": {
+      "value": 1200,
+      "note": "HUD FY2026 for York County, NE: 60% AMI income limit is $53,340 for 3 people, so the 2-bedroom maximum rent is about $1,333 a month, less about $130 for utilities. Local market rents may be lower.",
+      "url": "https://www.huduser.gov/datasets/il/il2026/summary-mtsp?year=2026&reporttype_mtsp=county&states=31&counties=3118599999",
+      "evidence": "published"
+    },
+    "lihtc_price": {
+      "value": 0.83,
+      "note": "2026 national LIHTC pricing: Novogradac Q1 2026 medians $0.80-$0.89; mid-2026 survey average 82.7 cents.",
+      "url": "https://www.bisnow.com/national/news/affordable-housing/affordable-housing-gaps-funding-lihtc-134169",
+      "evidence": "published"
+    },
+    "lihtc9_cap": {
+      "value": 1370000,
+      "note": "NIFA caps a development at 20% of Nebraska's annual 9% authority. With about 2.0 million residents and the 2026 per-person amount, that is roughly $1.37 million; NIFA doesn't publish the dollar figure in its plan.",
+      "url": "https://www.nifa.org/developers-property-managers/forms-docs",
+      "evidence": "estimate"
+    }
+  },
+  "agencies": {
+    "nifa": {
+      "name": "Nebraska Investment Finance Authority",
+      "phone": "(402) 434-3900",
+      "url": "https://www.nifa.org/developers-property-managers/lihtc-apply"
+    },
+    "ne_ded": {
+      "name": "Nebraska Department of Economic Development, Housing",
+      "email": "ded.housing@nebraska.gov",
+      "url": "https://opportunity.nebraska.gov/programs/housing/nahtf/"
+    },
+    "history_ne": {
+      "name": "History Nebraska, State Historic Preservation Office",
+      "url": "https://history.nebraska.gov/hp_section/nebraska-historic-tax-credit-nhtc/"
+    },
+    "york_city": {
+      "name": "City of York, Economic Development",
+      "url": "https://cityofyork.ne.gov/experience-york/economic-development/tax-increment-financing/"
+    },
+    "cdfi": {
+      "name": "CDFI Fund Help Desk (U.S. Treasury)",
+      "phone": "(202) 653-0421",
+      "email": "cdfihelp@cdfi.treas.gov",
+      "url": "https://www.cdfifund.gov/contact"
+    },
+    "hud_mf": {
+      "name": "HUD Office of Multifamily Housing",
+      "phone": "(202) 708-1112",
+      "url": "https://www.hud.gov/program_offices/housing/mfh/progdesc/rentcoophsg221d3n4"
+    },
+    "fhlb": {
+      "name": "FHLBank Topeka (serves Nebraska)",
+      "url": "https://www.fhlbtopeka.com/"
+    }
+  },
+  "federal_contacts": {
+    "lihtc9": "nifa",
+    "lihtc4": "nifa",
+    "htf": "ne_ded",
+    "s811": "nifa",
+    "home": "ne_ded",
+    "cdbg": "ne_ded",
+    "nmtc": "cdfi",
+    "cmf": "cdfi",
+    "htc": "history_ne",
+    "fha221d4": "hud_mf",
+    "s202": "hud_mf",
+    "fhlb_ahp": "fhlb"
+  }
+}
